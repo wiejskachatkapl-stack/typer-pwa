@@ -1,4 +1,4 @@
-ROŚLINJA v1005 — PWA BEZ LOGOWANIA
+ROŚLINJA v1007 — PWA BEZ LOGOWANIA
 
 1. Rozpakuj ZIP. Wszystkie pliki z tego folderu wrzuć do głównego katalogu swojego repozytorium GitHub (lub katalogu, z którego publikujesz Pages).
 2. Włącz GitHub Pages i otwórz opublikowany adres HTTPS.
@@ -24,3 +24,13 @@ Zwykły eksport historii i roślin pozostaje niezależny i nie zawiera klucza AP
 
 NOWOŚĆ v1005: KARTY ROŚLIN
 Po rozpoznaniu rośliny poczekaj na automatyczne uzupełnienie karty „O roślinie”. Dostępne informacje o uprawie i pielęgnacji pojawiają się poniżej. Wikipedia otrzymuje jedynie nazwę gatunku (nie zdjęcie ani klucz API). Opisy mogą być po angielsku, jeżeli brak dopasowanego polskiego artykułu. Źródła są podane przy opisach. W razie problemu z siecią wybierz Ponów pobieranie. Można wrócić do wcześniejszej analizy w Historii, aby uzupełnić jej informacje. Dotychczasowy klucz API i dane lokalne pozostają w tej samej przeglądarce przy aktualizacji plików pod tym samym adresem.
+
+NOWOŚĆ v1007: CHOROBY I SZKODNIKI BEZ DODATKOWEGO API
+Nie potrzeba konta OpenRouter ani żadnego dodatkowego klucza. Pl@ntNet, jeżeli został już podłączony, nadal automatycznie rozpoznaje gatunki oraz obsługiwane choroby z fotografii. Dodatkowo:
+- Na ekranie Rozpoznaj wybierz „Sprawdź bez API”. Opcjonalnie dodaj zdjęcie przed wybraniem tej funkcji. Możesz także przejść do wyszukiwania po zwykłej analizie Pl@ntNet – nazwa rośliny zostanie uzupełniona automatycznie.
+- Wpisz nazwę rośliny, zaznacz objawy, których rzeczywiście doświadczasz (np. biały nalot, plamy, żółknięcie, pajęczynka) i ewentualnie dopisz notatkę. Kliknij Sprawdź możliwe przyczyny.
+- Lokalny poradnik zawiera 19 kart różnicowania problemów. Dopasowanie jest oparte na zaznaczonych objawach, a nie na automatycznej analizie obrazu. Liczba dopasowanych objawów NIE jest prawdopodobieństwem.
+- Kliknij Wyniki w internecie, Porównaj zdjęcia lub link konkretnej możliwej przyczyny. RoślinJa tworzy zapytanie do publicznej wyszukiwarki – otwiera rzeczywistą stronę internetową w nowej karcie. Nie pobiera ani nie kopiuje treści wyników wyszukiwarki, nie wymaga klucza do wyszukiwania.
+- Google Lens: rozwiń Wyszukaj chorobę za pomocą zdjęcia. Jeżeli potrzebujesz, zapisz zdjęcie z aplikacji, następnie otwórz Google i ręcznie wybierz zdjęcie za pomocą wyszukiwania obrazem. To zewnętrzna usługa. RoślinJa nie przekazuje do niej zdjęcia automatycznie.
+- Wynik Pl@ntNet i każda podpowiedź z poradnika to wstępna sugestia, nie pewna diagnoza. Zawsze potwierdź przyczynę przed stosowaniem środków ochrony roślin. Źródła porad podane są przy każdej karcie.
+- Klucz Pl@ntNet, dane oraz historia pozostają lokalnie. Dane z wersji 1006 nie są usuwane, ale OpenRouter nie jest już używany. Jeżeli wcześniej wgrałeś v1006, możesz usunąć z repozytorium stary, nieużywany plik openrouter.js. Plik aktywacji v1 nadal działa; v2 może zaimportować istniejący klucz Pl@ntNet, bez OpenRouter.

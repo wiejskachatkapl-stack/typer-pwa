@@ -36,3 +36,43 @@
 .knowledge-panel .care-box span:last-child{line-height:1.55;display:block}
 #collectionKnowledge .care-grid{grid-template-columns:1fr}
 #collectionKnowledge .panel{box-shadow:none;padding:14px;margin-top:12px}
+/* v1007: no-account disease research */
+.web-quick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0 0;padding:14px;border:1px solid #d5e5d3;border-radius:14px;background:#eff7ee}
+.web-quick>div:nth-child(2){flex:1;min-width:0}.web-quick strong{display:block;font-size:15px}.web-quick small{display:block;font-size:13px;line-height:1.45;color:var(--soft);margin-top:4px}.web-quick button{flex:0 0 100%;font-size:14px}
+.web-quick-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:13px;background:#dcefd9;color:var(--green)}
+.web-quick-icon svg{width:26px;height:26px}
+.web-heading{display:flex;align-items:center;gap:12px;margin:0 0 18px}.web-heading h2{margin:0 0 4px;line-height:1.2}.web-heading p{margin:0;font-size:13px;color:var(--soft)}
+.web-diagnosis{overflow-wrap:anywhere;border:1px solid #d5e5d3}
+.web-diagnosis h3{margin:15px 0 7px;font-size:17px}
+.web-photo{display:flex;gap:12px;align-items:center;margin-bottom:16px;border:1px solid var(--line);border-radius:12px;padding:8px}.web-photo img{width:78px;height:78px;object-fit:cover;border-radius:9px}.web-photo small{display:block;color:var(--soft);font-size:13px;margin-top:3px}
+.symptom-group{border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#f8faf7}
+.symptom-group summary{cursor:pointer;padding:12px 13px;font-size:14px;font-weight:650;color:var(--green)}
+.symptom-group summary span{float:right;color:var(--soft);font-size:12px;padding-top:2px}
+.symptom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 9px 10px}
+.symptom-chip{display:flex;align-items:flex-start;gap:8px;padding:10px;border:1px solid #dfe7dd;border-radius:10px;background:white;font-size:13px;line-height:1.4;cursor:pointer;min-height:44px}
+.symptom-chip input{height:18px;width:18px;flex:none;accent-color:var(--green);margin:1px 0 0}
+.symptom-chip:has(input:checked){background:#e8f4e3;border-color:#a4cba3;color:#255a38}
+.web-notes{margin:16px 0 12px}.web-notes textarea{font-size:14px;min-height:68px}
+.web-search{margin-top:16px;padding:14px;border-radius:12px;background:#f2f7f0}
+.web-search h3{margin:0 0 6px}
+.web-query{padding:9px 11px;background:white;border:1px solid var(--line);border-radius:9px;font-size:13px;line-height:1.5;color:var(--soft);margin:10px 0}
+.web-search-actions,.web-cause-links,.web-detected>div{display:flex;gap:8px;flex-wrap:wrap}
+.web-search-actions>*{flex:1;min-width:125px}
+.web-link{display:inline-flex!important;justify-content:center;align-items:center;gap:6px;min-height:42px;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:650;text-align:center;text-decoration:none!important;line-height:1.2}
+.web-link svg{width:18px;height:18px;flex:none}
+.web-link.primary{background:var(--green);color:white}.web-link.secondary{background:#e6f0e2;color:var(--green);border:1px solid #cfe0cc}.web-link.ghost{color:var(--green);background:transparent}
+.web-lens{margin:14px 0 10px;padding:12px;border:1px solid var(--line);border-radius:12px}.web-lens summary{cursor:pointer;font-weight:650;color:var(--green);font-size:14px}.web-lens summary svg{width:17px;height:17px;vertical-align:middle;display:inline;margin-right:5px}
+.web-lens p{line-height:1.55}.web-lens button{font-size:13px}
+.web-local{scroll-margin-top:70px;margin-top:14px}
+.web-cause{padding:14px;margin:12px 0;border:1px solid #dce8da;border-radius:13px;background:#f9fbf8}
+.web-cause-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.web-kind{color:var(--soft);font-size:12px}
+.web-cause-top h3{margin:4px 0;font-size:18px;line-height:1.3}
+.web-matches{font-size:11px;flex:none;background:#dcebd8;color:#255b36;padding:6px 9px;border-radius:9px}
+.web-cause h4{font-size:14px;color:var(--green);margin:13px 0 5px}
+.web-cause p{font-size:14px;line-height:1.55;margin:5px 0 10px}
+.web-cause p.knowledge-source{font-size:12px;margin:13px 0 0}
+.web-diagnosis a:not(.web-link){color:var(--green);text-decoration:underline}
+.web-identified{padding:12px;background:#f7faf4;border:1px solid var(--line);border-radius:11px;margin-bottom:16px}
+.web-identified p{margin:5px 0 8px;line-height:1.5}.web-detected{padding:9px 0;border-top:1px solid var(--line)}.web-detected strong{font-size:14px;display:block;margin-bottom:6px}
+@media(max-width:480px){.web-heading h2{font-size:21px}.symptom-grid{grid-template-columns:1fr}.web-cause-top h3{font-size:16px}.web-search{padding:12px}}
