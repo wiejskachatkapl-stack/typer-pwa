@@ -1,58 +1,24 @@
-ROŚLINJA v1009 — PWA BEZ LOGOWANIA
+RESET PWA — TYPER
 
-1. Rozpakuj ZIP. Wszystkie pliki z tego folderu wrzuć do głównego katalogu swojego repozytorium GitHub (lub katalogu, z którego publikujesz Pages).
-2. Włącz GitHub Pages i otwórz opublikowany adres HTTPS.
-3. Na pierwszym ekranie kliknij „Podłącz”.
-4. Jeżeli jeszcze tego nie zrobiłeś: w ustawieniach klucza na https://my.plantnet.org/settings/api-key włącz Expose my API key i w Authorized domains dodaj adres domeny wyświetlany przez RoślinJa. Przykład: https://twoja-nazwa.github.io (bez ścieżki repozytorium i bez końcowego ukośnika). Zapisz.
-5. W aplikacji wklej swój klucz Pl@ntNet i kliknij „Zapisz i połącz”. Po udanym teście klucz zostanie zapisany lokalnie na urządzeniu.
-6. Zrób zdjęcie lub wybierz z galerii. Kliknij „Rozpoznaj roślinę”. Po wyświetleniu gatunku użyj przycisku „Choroby i szkodniki”, aby przejść na osobny ekran.
-7. Jeśli chcesz mieć aplikację jako ikonę, wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego” z menu Chrome / Safari.
+1. Wgraj plik reset_pwa.html do głównego katalogu gry na GitHubie,
+   obok index.html, app.js i sw.js.
 
-Nie wklejaj klucza API do plików repozytorium ani publicznie. Każde urządzenie zapisuje własny klucz. Brak konta i logowania do RoślinJa. Zdjęcia są przesyłane do Pl@ntNet tylko podczas uruchomienia analizy.
-Darmowy limit Pl@ntNet: 500 zapytań dziennie na konto; analiza gatunku i choroby łącznie to 2 zapytania. Choroby obsługiwane są w ograniczonym zakresie, a model nie potwierdza zdrowia rośliny. Aplikacja pobiera opisy z Wikipedii (bez nowego klucza) i wyświetla rozbudowane porady dla roślin z lokalnego katalogu. Jeżeli znaleziono sekcję uprawy w Wikipedii, wyświetla też jej fragment. Brak danych jest opisany wprost. Procenty są wskaźnikami pewności modelu, nie gwarancją diagnozy.
-Kolekcja i historia są lokalne. Zrób kopię w Ustawieniach przed wyczyszczeniem danych przeglądarki. Aplikacja nie synchronizuje danych w chmurze.
-Dokumentacja API: https://my.plantnet.org/doc/getting-started/introduction
+2. Poczekaj chwilę na odświeżenie GitHub Pages.
 
-NOWOŚĆ v1004: PRZENOSZENIE AKTYWACJI
-Na działającym komputerze: Ustawienia → Pobierz plik aktywacji.
-Przenieś pobrany RoslinJa_aktywacja.json prywatnie na drugie urządzenie.
-Na drugim urządzeniu otwórz tę samą aplikację pod tym samym adresem GitHub Pages.
-Kliknij Wczytaj aktywację, wskaż plik JSON i potwierdź.
-Aplikacja sprawdzi połączenie z Pl@ntNet i zapisze klucz w pamięci urządzenia.
-Plik aktywacji zawiera klucz w czytelnej postaci: NIGDY nie dodawaj go do repozytorium i nie udostępniaj nieznajomym. Nie jest częścią paczki instalacyjnej. Po udanym imporcie możesz go usunąć z urządzenia.
-Zwykły eksport historii i roślin pozostaje niezależny i nie zawiera klucza API.
+3. Na telefonie otwórz adres:
+   https://TWOJ-ADRES-GRY/reset_pwa.html
 
-NOWOŚĆ v1005: KARTY ROŚLIN
-Po rozpoznaniu rośliny poczekaj na automatyczne uzupełnienie karty „O roślinie”. Dostępne informacje o uprawie i pielęgnacji pojawiają się poniżej. Wikipedia otrzymuje jedynie nazwę gatunku (nie zdjęcie ani klucz API). Opisy mogą być po angielsku, jeżeli brak dopasowanego polskiego artykułu. Źródła są podane przy opisach. W razie problemu z siecią wybierz Ponów pobieranie. Można wrócić do wcześniejszej analizy w Historii, aby uzupełnić jej informacje. Dotychczasowy klucz API i dane lokalne pozostają w tej samej przeglądarce przy aktualizacji plików pod tym samym adresem.
+4. Zostaw zaznaczoną opcję usuwania IndexedDB.
 
-NOWOŚĆ v1007: CHOROBY I SZKODNIKI BEZ DODATKOWEGO API
-Nie potrzeba konta OpenRouter ani żadnego dodatkowego klucza. Pl@ntNet, jeżeli został już podłączony, nadal automatycznie rozpoznaje gatunki oraz obsługiwane choroby z fotografii. Dodatkowo:
-- Na ekranie Rozpoznaj wybierz „Sprawdź bez API”. Opcjonalnie dodaj zdjęcie przed wybraniem tej funkcji. Możesz także przejść do wyszukiwania po zwykłej analizie Pl@ntNet – nazwa rośliny zostanie uzupełniona automatycznie.
-- Wpisz nazwę rośliny, zaznacz objawy, których rzeczywiście doświadczasz (np. biały nalot, plamy, żółknięcie, pajęczynka) i ewentualnie dopisz notatkę. Kliknij Sprawdź możliwe przyczyny.
-- Lokalny poradnik zawiera 19 kart różnicowania problemów. Dopasowanie jest oparte na zaznaczonych objawach, a nie na automatycznej analizie obrazu. Liczba dopasowanych objawów NIE jest prawdopodobieństwem.
-- Kliknij Wyniki w internecie, Porównaj zdjęcia lub link konkretnej możliwej przyczyny. RoślinJa tworzy zapytanie do publicznej wyszukiwarki – otwiera rzeczywistą stronę internetową w nowej karcie. Nie pobiera ani nie kopiuje treści wyników wyszukiwarki, nie wymaga klucza do wyszukiwania.
-- Google Lens: rozwiń Wyszukaj chorobę za pomocą zdjęcia. Jeżeli potrzebujesz, zapisz zdjęcie z aplikacji, następnie otwórz Google i ręcznie wybierz zdjęcie za pomocą wyszukiwania obrazem. To zewnętrzna usługa. RoślinJa nie przekazuje do niej zdjęcia automatycznie.
-- Wynik Pl@ntNet i każda podpowiedź z poradnika to wstępna sugestia, nie pewna diagnoza. Zawsze potwierdź przyczynę przed stosowaniem środków ochrony roślin. Źródła porad podane są przy każdej karcie.
-- Klucz Pl@ntNet, dane oraz historia pozostają lokalnie. Dane z wersji 1006 nie są usuwane, ale OpenRouter nie jest już używany. Jeżeli wcześniej wgrałeś v1006, możesz usunąć z repozytorium stary, nieużywany plik openrouter.js. Plik aktywacji v1 nadal działa; v2 może zaimportować istniejący klucz Pl@ntNet, bez OpenRouter.
+5. Nie zaznaczaj usuwania danych lokalnych, chyba że chcesz usunąć
+   również zapamiętany profil, pokój i akceptację regulaminu.
 
-NOWOŚĆ v1008: ANALIZA CHORÓB NA TELEFONIE
-1. Wgraj wszystkie pliki v1008 do repozytorium i poczekaj na publikację GitHub Pages. Zamknij i ponownie uruchom PWA. W nagłówku sprawdź napis v1008. W razie potrzeby wybierz Ustawienia → Sprawdź aktualizację i otwórz ponownie. Nie usuwaj danych aplikacji.
-2. Rozpoznaj roślinę w trybie Gatunek + choroby. W sekcji Choroby i szkodniki widoczne będą sugestie modelu lub rzeczywisty stan odpowiedzi.
-3. Jeżeli model zwróci 0 sugestii, wybierz Zbadaj same objawy → Aparat/Galeria i dodaj dobrze oświetlone zbliżenie plam, nalotu, spodu liścia lub owada. Kliknij Zbadaj zbliżenie. To osobne zapytanie do dotychczasowego API, bez ponownego rozpoznawania gatunku. Możesz również ponowić badanie tego samego zdjęcia.
-4. Opcjonalny tryb zbliżenia owada wyłącza odrzucanie zdjęcia przez model; może zwiększyć liczbę błędnych sugestii. Nie jest potwierdzeniem choroby.
-5. Otwórz Informacje o analizie. Porównaj stan odpowiedzi, kod HTTP, liczbę odebranych i wyświetlonych sugestii oraz wersję modelu na PC i telefonie. Jeżeli wynik jest pusty (HTTP 200, zero sugestii), oznacza to brak sugestii modelu, a nie zdrową roślinę.
-6. Możesz sprawdzić to samo zdjęcie na publicznej stronie Pl@ntNet lub użyć dotychczasowego poradnika objawów i wyszukiwania bez API.
-Nie trzeba zakładać nowego konta ani zmieniać klucza. Rozpoznawanie pozostaje ograniczone do problemów obsługiwanych przez model. Informacje o pielęgnacji i funkcje wcześniejszych wersji zachowano.
+6. Kliknij:
+   WYCZYŚĆ I URUCHOM GRĘ
 
-
-NOWOŚĆ v1009: DWA ODDZIELNE EKRANY
-1. Wgraj wszystkie pliki v1009 do repozytorium i poczekaj na publikację GitHub Pages. W nagłówku aplikacji sprawdź v1009.
-2. Zrób zdjęcie i kliknij „Rozpoznaj roślinę”. Pierwsze zapytanie rozpoznaje wyłącznie gatunek.
-3. Na ekranie wyniku obok nazwy rośliny (na telefonie pod nazwą) znajduje się przycisk „Choroby i szkodniki”.
-4. Kliknij go. Otworzy się osobny ekran z rozpoznaną rośliną oraz dotychczasowym zdjęciem. Wybierz aparat/galerię, jeśli chcesz zbadać inne zdjęcie lub zbliżenie.
-5. Kliknij „Zbadaj choroby i szkodniki”. Dopiero wtedy wykonane będzie drugie, osobne zapytanie do Pl@ntNet. Nie rozpoznaje ono ponownie gatunku.
-6. Wynik lub komunikat o braku sugestii pojawi się poniżej. Jeśli potrzebujesz, rozwiń Informacje o analizie. Możesz też sprawdzić objawy bez API.
-7. Kliknij „Wróć do rośliny”, aby wrócić do gatunku i pielęgnacji. Badanie chorób jest zapisane w tej samej analizie, bez dodatkowych kopii w historii.
-8. Choroby można zbadać również bez rozpoznawania gatunku, przyciskiem „Przejdź do chorób” na ekranie startowym.
-
-To zmiana sposobu obsługi, nie rozszerzenie modelu Pl@ntNet. Gdy API zwróci 0 sugestii, nie możemy wywnioskować konkretnej choroby. Nie potrzebujesz nowego klucza ani konta.
+Plik:
+- usuwa Cache Storage,
+- wyrejestrowuje Service Workery,
+- opcjonalnie usuwa lokalną kopię danych Firebase,
+- nie usuwa danych zapisanych na serwerze Firebase,
+- uruchamia index.html z nowym znacznikiem czasu.

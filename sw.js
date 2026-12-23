@@ -1,5 +1,81 @@
-const CACHE='roslinja-v1009';
-const ASSETS=['./','./index.html','./styles.css?v=1009','./app.js?v=1009','./plantnet.js?v=1009','./knowledge.js?v=1009','./diagnosis.js?v=1009','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png','./assets/icon-maskable.png'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('roslinja-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',event=>{const r=event.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;if(r.mode==='navigate'){event.respondWith(fetch(r,{cache:'no-store'}).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(c=>c.put('./index.html',copy));}return response;}).catch(()=>caches.match('./index.html')));return;}if(ASSETS.some(path=>new URL(path,self.registration.scope).href===r.url))event.respondWith(caches.match(r).then(hit=>hit||fetch(r)));});
+// Typer PWA Service Worker (BUILD 4005)
+const BUILD = '4005';
+const CACHE_PREFIX = 'typer-cache-';
+const CACHE_NAME = `${CACHE_PREFIX}${BUILD}`;
+const VERSIONED_INDEX = `./index.html?v=${BUILD}`;
+
+const CORE = [
+  VERSIONED_INDEX,
+  `./app.js?v=${BUILD}`,
+  `./manifest.json?v=${BUILD}`,
+  `./apple-touch-icon.png?v=${BUILD}`,
+  `./favicon-32x32.png?v=${BUILD}`,
+  `./favicon-16x16.png?v=${BUILD}`,
+  `./ui/loader_ball.webp?v=${BUILD}`,
+  `./nagrody_typera_logowanie.png?v=${BUILD}`,
+  './icons/icon-192x192.png',
+  './icons/icon-512x512.png'
+];
+
+self.addEventListener('install', event => {
+  self.skipWaiting();
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).catch(() => {}));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key)));
+    await self.clients.claim();
+    const clients = await self.clients.matchAll({type:'window', includeUncontrolled:true});
+    for (const client of clients) client.postMessage({type:'TYPER_BUILD_ACTIVE', build:BUILD});
+  })());
+});
+
+self.addEventListener('message', event => {
+  if (event.data?.type === 'CLEAR_TYPER_CACHES') {
+    event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map(k => caches.delete(k)))));
+  }
+  if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isNavigation = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
+  const isCode = /\.(?:js|css|json)$/i.test(url.pathname);
+  const isEventAsset = url.pathname.includes('/events/');
+  const isLeagueData = url.pathname.endsWith('/data/leagues.json');
+
+  if (isNavigation || isCode || isEventAsset || isLeagueData) {
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(req, {cache:'no-store'});
+        if (!fresh.ok) throw new Error(`HTTP ${fresh.status}`);
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(req, fresh.clone());
+        return fresh;
+      } catch (error) {
+        return (await caches.match(req)) || (await caches.match(VERSIONED_INDEX)) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  event.respondWith((async () => {
+    const cached = await caches.match(req);
+    if (cached) return cached;
+    try {
+      const fresh = await fetch(req, {cache:'no-store'});
+      if (fresh.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(req, fresh.clone());
+      }
+      return fresh;
+    } catch (error) {
+      return Response.error();
+    }
+  })());
+});
