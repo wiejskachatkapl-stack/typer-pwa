@@ -90,3 +90,30 @@
 .health-info dd{margin:0;overflow-wrap:anywhere;font-weight:650}
 .health-info dt{color:var(--soft)}
 @media(max-width:480px){.plant-health h2{font-size:20px}.segmented button{font-size:12px;padding:7px 4px;overflow-wrap:anywhere}.health-retry .button-row button{padding:10px}.health-retry .primary{font-size:14px}}
+
+/* v1009: separate disease screen after identifying a plant */
+.identified-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.identified-head .result-top{flex:1;min-width:0}
+.identified-head .result-top img{flex:none}
+.identified-head .result-top>div{min-width:0;overflow-wrap:anywhere}
+.identified-head .disease-link{flex:none;white-space:normal;text-align:center;min-height:52px}
+.plant-confidence-title{margin-top:22px!important}
+.health-page-back{margin-bottom:14px}
+.health-page-back .ghost svg{transform:rotate(180deg)}
+.health-plant-context{padding:16px 20px}
+.health-plant-context .result-top img{width:72px;height:72px;flex:none}
+.health-plant-context .result-top h2{font-size:21px}
+.health-capture{margin:14px 0}
+.health-source-photos{margin:12px 0}
+.health-options{margin:14px 0;font-size:14px;color:var(--soft)}
+.health-options summary{cursor:pointer}
+.health-analyze{min-height:54px}
+.health-loader{border-color:#b3d2b2;border-top-color:var(--green);flex:none}
+@media(max-width:600px){
+ .identified-head{flex-direction:column;align-items:stretch;gap:14px}
+ .identified-head .disease-link{width:100%;margin:0}
+ .identified-head .result-top img{width:84px;height:84px}
+ .identified-head .result-top h2{font-size:22px}
+ .health-page-back .ghost{min-height:42px}
+ .health-plant-context{padding:14px}
+}

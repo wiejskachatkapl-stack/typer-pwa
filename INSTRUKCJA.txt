@@ -1,11 +1,11 @@
-ROŚLINJA v1008 — PWA BEZ LOGOWANIA
+ROŚLINJA v1009 — PWA BEZ LOGOWANIA
 
 1. Rozpakuj ZIP. Wszystkie pliki z tego folderu wrzuć do głównego katalogu swojego repozytorium GitHub (lub katalogu, z którego publikujesz Pages).
 2. Włącz GitHub Pages i otwórz opublikowany adres HTTPS.
 3. Na pierwszym ekranie kliknij „Podłącz”.
 4. Jeżeli jeszcze tego nie zrobiłeś: w ustawieniach klucza na https://my.plantnet.org/settings/api-key włącz Expose my API key i w Authorized domains dodaj adres domeny wyświetlany przez RoślinJa. Przykład: https://twoja-nazwa.github.io (bez ścieżki repozytorium i bez końcowego ukośnika). Zapisz.
 5. W aplikacji wklej swój klucz Pl@ntNet i kliknij „Zapisz i połącz”. Po udanym teście klucz zostanie zapisany lokalnie na urządzeniu.
-6. Zrób zdjęcie lub wybierz z galerii. Wybierz gatunek, chorobę lub obie opcje, a następnie „Rozpoznaj roślinę”.
+6. Zrób zdjęcie lub wybierz z galerii. Kliknij „Rozpoznaj roślinę”. Po wyświetleniu gatunku użyj przycisku „Choroby i szkodniki”, aby przejść na osobny ekran.
 7. Jeśli chcesz mieć aplikację jako ikonę, wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego” z menu Chrome / Safari.
 
 Nie wklejaj klucza API do plików repozytorium ani publicznie. Każde urządzenie zapisuje własny klucz. Brak konta i logowania do RoślinJa. Zdjęcia są przesyłane do Pl@ntNet tylko podczas uruchomienia analizy.
@@ -43,3 +43,16 @@ NOWOŚĆ v1008: ANALIZA CHORÓB NA TELEFONIE
 5. Otwórz Informacje o analizie. Porównaj stan odpowiedzi, kod HTTP, liczbę odebranych i wyświetlonych sugestii oraz wersję modelu na PC i telefonie. Jeżeli wynik jest pusty (HTTP 200, zero sugestii), oznacza to brak sugestii modelu, a nie zdrową roślinę.
 6. Możesz sprawdzić to samo zdjęcie na publicznej stronie Pl@ntNet lub użyć dotychczasowego poradnika objawów i wyszukiwania bez API.
 Nie trzeba zakładać nowego konta ani zmieniać klucza. Rozpoznawanie pozostaje ograniczone do problemów obsługiwanych przez model. Informacje o pielęgnacji i funkcje wcześniejszych wersji zachowano.
+
+
+NOWOŚĆ v1009: DWA ODDZIELNE EKRANY
+1. Wgraj wszystkie pliki v1009 do repozytorium i poczekaj na publikację GitHub Pages. W nagłówku aplikacji sprawdź v1009.
+2. Zrób zdjęcie i kliknij „Rozpoznaj roślinę”. Pierwsze zapytanie rozpoznaje wyłącznie gatunek.
+3. Na ekranie wyniku obok nazwy rośliny (na telefonie pod nazwą) znajduje się przycisk „Choroby i szkodniki”.
+4. Kliknij go. Otworzy się osobny ekran z rozpoznaną rośliną oraz dotychczasowym zdjęciem. Wybierz aparat/galerię, jeśli chcesz zbadać inne zdjęcie lub zbliżenie.
+5. Kliknij „Zbadaj choroby i szkodniki”. Dopiero wtedy wykonane będzie drugie, osobne zapytanie do Pl@ntNet. Nie rozpoznaje ono ponownie gatunku.
+6. Wynik lub komunikat o braku sugestii pojawi się poniżej. Jeśli potrzebujesz, rozwiń Informacje o analizie. Możesz też sprawdzić objawy bez API.
+7. Kliknij „Wróć do rośliny”, aby wrócić do gatunku i pielęgnacji. Badanie chorób jest zapisane w tej samej analizie, bez dodatkowych kopii w historii.
+8. Choroby można zbadać również bez rozpoznawania gatunku, przyciskiem „Przejdź do chorób” na ekranie startowym.
+
+To zmiana sposobu obsługi, nie rozszerzenie modelu Pl@ntNet. Gdy API zwróci 0 sugestii, nie możemy wywnioskować konkretnej choroby. Nie potrzebujesz nowego klucza ani konta.
