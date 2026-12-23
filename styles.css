@@ -76,3 +76,17 @@
 .web-identified{padding:12px;background:#f7faf4;border:1px solid var(--line);border-radius:11px;margin-bottom:16px}
 .web-identified p{margin:5px 0 8px;line-height:1.5}.web-detected{padding:9px 0;border-top:1px solid var(--line)}.web-detected strong{font-size:14px;display:block;margin-bottom:6px}
 @media(max-width:480px){.web-heading h2{font-size:21px}.symptom-grid{grid-template-columns:1fr}.web-cause-top h3{font-size:16px}.web-search{padding:12px}}
+
+/* Health analysis on a small touch screen */
+.plant-health h2{display:flex;align-items:center;gap:8px;font-size:23px}
+.plant-health h2 svg{color:var(--green);flex:none;width:24px;height:24px}
+.health-retry{border-top:1px solid var(--line);margin-top:16px;padding-top:18px}
+.health-retry .button-row>*{min-width:0}
+.health-force{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;margin:16px 0;color:var(--ink)}
+.health-force input{flex:none;accent-color:var(--green);width:20px;height:20px;margin-top:3px}
+.health-force small{display:block;color:var(--soft);margin-top:3px}
+.health-guide summary{font-weight:750;color:var(--green);cursor:pointer}
+.health-info dl{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:8px;margin:12px 0 0;font-size:13px}
+.health-info dd{margin:0;overflow-wrap:anywhere;font-weight:650}
+.health-info dt{color:var(--soft)}
+@media(max-width:480px){.plant-health h2{font-size:20px}.segmented button{font-size:12px;padding:7px 4px;overflow-wrap:anywhere}.health-retry .button-row button{padding:10px}.health-retry .primary{font-size:14px}}

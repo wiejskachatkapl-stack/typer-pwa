@@ -1,4 +1,4 @@
-ROŚLINJA v1007 — PWA BEZ LOGOWANIA
+ROŚLINJA v1008 — PWA BEZ LOGOWANIA
 
 1. Rozpakuj ZIP. Wszystkie pliki z tego folderu wrzuć do głównego katalogu swojego repozytorium GitHub (lub katalogu, z którego publikujesz Pages).
 2. Włącz GitHub Pages i otwórz opublikowany adres HTTPS.
@@ -34,3 +34,12 @@ Nie potrzeba konta OpenRouter ani żadnego dodatkowego klucza. Pl@ntNet, jeżeli
 - Google Lens: rozwiń Wyszukaj chorobę za pomocą zdjęcia. Jeżeli potrzebujesz, zapisz zdjęcie z aplikacji, następnie otwórz Google i ręcznie wybierz zdjęcie za pomocą wyszukiwania obrazem. To zewnętrzna usługa. RoślinJa nie przekazuje do niej zdjęcia automatycznie.
 - Wynik Pl@ntNet i każda podpowiedź z poradnika to wstępna sugestia, nie pewna diagnoza. Zawsze potwierdź przyczynę przed stosowaniem środków ochrony roślin. Źródła porad podane są przy każdej karcie.
 - Klucz Pl@ntNet, dane oraz historia pozostają lokalnie. Dane z wersji 1006 nie są usuwane, ale OpenRouter nie jest już używany. Jeżeli wcześniej wgrałeś v1006, możesz usunąć z repozytorium stary, nieużywany plik openrouter.js. Plik aktywacji v1 nadal działa; v2 może zaimportować istniejący klucz Pl@ntNet, bez OpenRouter.
+
+NOWOŚĆ v1008: ANALIZA CHORÓB NA TELEFONIE
+1. Wgraj wszystkie pliki v1008 do repozytorium i poczekaj na publikację GitHub Pages. Zamknij i ponownie uruchom PWA. W nagłówku sprawdź napis v1008. W razie potrzeby wybierz Ustawienia → Sprawdź aktualizację i otwórz ponownie. Nie usuwaj danych aplikacji.
+2. Rozpoznaj roślinę w trybie Gatunek + choroby. W sekcji Choroby i szkodniki widoczne będą sugestie modelu lub rzeczywisty stan odpowiedzi.
+3. Jeżeli model zwróci 0 sugestii, wybierz Zbadaj same objawy → Aparat/Galeria i dodaj dobrze oświetlone zbliżenie plam, nalotu, spodu liścia lub owada. Kliknij Zbadaj zbliżenie. To osobne zapytanie do dotychczasowego API, bez ponownego rozpoznawania gatunku. Możesz również ponowić badanie tego samego zdjęcia.
+4. Opcjonalny tryb zbliżenia owada wyłącza odrzucanie zdjęcia przez model; może zwiększyć liczbę błędnych sugestii. Nie jest potwierdzeniem choroby.
+5. Otwórz Informacje o analizie. Porównaj stan odpowiedzi, kod HTTP, liczbę odebranych i wyświetlonych sugestii oraz wersję modelu na PC i telefonie. Jeżeli wynik jest pusty (HTTP 200, zero sugestii), oznacza to brak sugestii modelu, a nie zdrową roślinę.
+6. Możesz sprawdzić to samo zdjęcie na publicznej stronie Pl@ntNet lub użyć dotychczasowego poradnika objawów i wyszukiwania bez API.
+Nie trzeba zakładać nowego konta ani zmieniać klucza. Rozpoznawanie pozostaje ograniczone do problemów obsługiwanych przez model. Informacje o pielęgnacji i funkcje wcześniejszych wersji zachowano.

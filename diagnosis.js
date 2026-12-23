@@ -159,5 +159,5 @@ const PlantDiagnosis=(()=>{
  function searchUrl(q,images=false){
   const u=new URL('https://www.google.com/search');u.searchParams.set('q',String(q||'choroby roślin objawy'));u.searchParams.set('hl','pl');if(images)u.searchParams.set('tbm','isch');return u.href;
  }
- return {symptoms,diagnose,label,query,searchTerms,searchUrl,count:list.length};
+ return {symptoms,diagnose,label,query,searchTerms,searchUrl,guide:id=>list.find(x=>x.id===id)||null,count:list.length};
 })();
