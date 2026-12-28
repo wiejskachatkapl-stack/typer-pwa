@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <meta content="#08122a" name="theme-color"/>
-    <title>Typer (BUILD 4017)</title>
-<link href="manifest.json?v=4017" rel="manifest"/>
+    <title>Typer (BUILD 4018)</title>
+<link href="manifest.json?v=4018" rel="manifest"/>
 <link href="favicon-32x32.png?v=4002" rel="icon" sizes="32x32" type="image/png"/>
 <link href="favicon-16x16.png?v=4002" rel="icon" sizes="16x16" type="image/png"/>
 <link href="apple-touch-icon.png?v=4002" rel="apple-touch-icon" sizes="180x180"/>
@@ -15,7 +15,7 @@
 <meta content="TYPER" name="apple-mobile-web-app-title"/>
 <script id="typerCacheBoot">
 (() => {
-  const BUILD = "4017";
+  const BUILD = "4018";
   const URL_BUILD = new URL(location.href).searchParams.get("v");
   // Każda wersja uruchamia się z własnym adresem. Stary service worker nie może
   // zwrócić poprzedniego index.html pod tym samym URL-em.
@@ -3458,7 +3458,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
       showErr("unhandledrejection", String(e?.reason?.message || e?.reason || e));
     });
   </script>
-<script src="./app.js?v=4017" type="module"></script>
+<script src="./app.js?v=4018" type="module"></script>
 <script>
   // BUILD 7024: usuń placeholdery reklam ("dummyAdOne"/"dummyAdTwo") jeśli gdziekolwiek się pojawią
   document.addEventListener('DOMContentLoaded', () => {
@@ -3478,14 +3478,14 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=4017', { updateViaCache: 'none' }).catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=4018', { updateViaCache: 'none' }).catch(() => {});
     });
   }
 </script>
 <!-- BUILD corner -->
 <div aria-hidden="true" id="buildCorner">
 <img alt="" id="buildCornerLogo" src="ui/logo/logo_RNAPP.png"/>
-<div id="buildCornerText">Mariusz Gębka v.4017</div>
+<div id="buildCornerText">Mariusz Gębka v.4018</div>
 </div>
 
 <style>
@@ -7529,6 +7529,28 @@ body.room-screen-active #room.active #roomLayout[data-tab]:has(button:active:not
     white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere!important;
     overflow:visible!important;text-overflow:clip!important;
   }
+}
+</style>
+
+
+<style id="build4018-ready-round-action">
+/* Read the game's real disabled state rather than :active (which lasts only while pressed).
+   Prioritize the next step: save picks, enter results, then end round.
+   Result correction stays accessible but quiet when End round is ready. */
+body.room-screen-active #room.active #roomLayout[data-tab=typing] .midHead #btnAddQueue:not(:disabled):not([aria-disabled="true"]),
+body.room-screen-active #room.active #roomLayout[data-tab=typing] #matchActionsPanel > #btnSaveAll:not(:disabled):not([aria-disabled="true"]),
+body.room-screen-active #room.active #roomLayout[data-tab=typing] #matchActionsPanel:not(:has(> #btnEndRound:not(:disabled):not([aria-disabled="true"]))):not(:has(> #btnSaveAll:not(:disabled):not([aria-disabled="true"]))) > #btnEnterResults:not(:disabled):not([aria-disabled="true"]),
+body.room-screen-active #room.active #roomLayout[data-tab=typing] #matchActionsPanel > #btnEndRound:not(:disabled):not([aria-disabled="true"]) {
+  background:linear-gradient(180deg,#168ee9,#0752a4)!important;
+  border-color:#70ceff!important;color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.25)!important;
+}
+/* Allow correction, without marking it as the next step when the round can be ended. */
+body.room-screen-active #room.active #roomLayout[data-tab=typing] #matchActionsPanel:has(> #btnEndRound:not(:disabled):not([aria-disabled="true"])) > #btnEnterResults:not(:disabled):not(:active) {
+  background:linear-gradient(180deg,#112c49,#091e35)!important;
+  border-color:#30577b!important;color:#e8f4ff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;
 }
 </style>
 
