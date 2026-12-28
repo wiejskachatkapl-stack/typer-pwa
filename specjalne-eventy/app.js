@@ -1,5 +1,5 @@
 // BUILD number shown under the logo (cache-bust + version label)
-const BUILD = 1020;
+const BUILD = 1021;
 const SEASON_ROUNDS = 20;
 const KEY_SEEN_EVENT_PREFIX = "typer_seen_event_v1";
 const EVENT_EMBEDDED_MODE = new URLSearchParams(window.location.search).get('embedded') === '1';
@@ -6265,6 +6265,107 @@ function wcEnsureEventStyles(){
       }
     }
 
+    /* v1021: fixed viewport, compact match cards and mobile tabs.
+       Only the main Event shell is affected; editor/results dialogs keep their own layout. */
+    #modal.worldcupMode:has(.wcEventBody) .modalCard {
+      width:100%!important;height:100%!important;max-height:100%!important;min-height:0!important;
+    }
+    #app:has(#modal.active.worldcupMode .wcEventBody) {position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;min-height:0!important;padding:0!important;overflow:hidden!important;}
+    #app:has(#modal.active.worldcupMode .wcEventBody) .frame {width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;border-radius:0!important;}
+    #modal.worldcupMode:has(.wcEventBody) {inset:0!important;}
+    #modal.worldcupMode:has(.wcEventBody) .modalHead {flex:0 0 auto!important;min-height:34px!important;padding:4px 10px!important;flex-wrap:wrap!important;gap:4px!important;}
+    #modal.worldcupMode:has(.wcEventBody) #modalTitle {font-size:14px!important;padding:4px 8px!important;max-width:100%!important;white-space:normal!important;}
+    #modal.worldcupMode:has(.wcEventBody) .modalBody {overflow:hidden!important;padding:5px!important;flex:1 1 0!important;min-height:0!important;}
+    #modal.worldcupMode .wcEventBody[data-event-tab] {height:100%!important;min-height:0!important;max-height:100%!important;gap:4px!important;overflow:hidden!important;}
+    #modal.worldcupMode .wcEventBody .wcEventStatusBar {display:grid!important;grid-template-columns:minmax(0,1.8fr) minmax(0,.9fr) repeat(4,minmax(0,1fr))!important;gap:4px!important;padding:4px!important;flex:0 0 auto!important;overflow:visible!important;}
+    #modal.worldcupMode .wcEventBody .wcEventStatusBar > .chip {min-height:31px!important;padding:4px 6px!important;font-size:12px!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important;text-align:center!important;}
+    #modal.worldcupMode .wcEventBody .wcEventDropdown {grid-column:auto!important;}
+    #modal.worldcupMode .wcEventBody .wcEventDropdownButton {min-height:34px!important;padding:4px 6px!important;gap:5px!important;font-size:13px!important;border-radius:10px!important;}
+    #modal.worldcupMode .wcEventBody .wcEventDropdownChevron {height:23px;width:23px;}
+    #modal.worldcupMode .wcEventBody .wcQuickToggle {position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:34px!important;padding:3px 5px!important;border:1px solid #326498;border-radius:10px!important;background:#102b4b;cursor:pointer;font-size:10px!important;font-weight:900;color:#fff;}
+    #modal.worldcupMode .wcEventBody .wcQuickToggleInput {position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1;}
+    #modal.worldcupMode .wcEventBody .wcQuickToggleTrack {display:block;position:relative;width:30px;height:17px;border-radius:12px;background:#546478;flex:0 0 30px;}
+    #modal.worldcupMode .wcEventBody .wcQuickToggleKnob {position:absolute;left:2px;top:2px;width:13px;height:13px;background:#fff;border-radius:50%;transition:transform .15s;}
+    #modal.worldcupMode .wcEventBody .wcQuickToggleInput:checked + .wcQuickToggleTrack {background:#149b51;}
+    #modal.worldcupMode .wcEventBody .wcQuickToggleInput:checked + .wcQuickToggleTrack .wcQuickToggleKnob {transform:translateX(13px);}
+    #modal.worldcupMode .wcEventBody .wcQuickToggleInput:focus-visible + .wcQuickToggleTrack {outline:2px solid #a8d7ff;}
+    #modal.worldcupMode .wcEventBody .wcTopActionBar {display:flex!important;flex-wrap:wrap!important;gap:4px!important;padding:4px!important;max-width:none!important;margin:0!important;flex:0 0 auto!important;}
+    #modal.worldcupMode .wcEventBody .wcTopActionBar.playerOnly .wcTopAdminButtons {display:none!important;}
+    #modal.worldcupMode .wcEventBody .wcTopActionBar .wcBtnImg {flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:32px!important;padding:3px 4px!important;font-size:clamp(10px,1vw,13px)!important;white-space:normal!important;gap:3px!important;}
+    #modal.worldcupMode .wcEventBody .wcTopActionBar .wcBtnImg[style*="display: none"], #modal.worldcupMode .wcEventBody .wcTopActionBar .wcBtnImg[style*="display:none"] {display:none!important;}
+    #modal.worldcupMode .wcEventBody #wcSavePicksBtn:disabled {visibility:hidden!important;pointer-events:none!important;}
+    #modal.worldcupMode .wcEventTabs {display:none;}
+    #modal.worldcupMode .wcEventBody .wcEventGrid {display:grid!important;grid-template-columns:minmax(0,23fr) minmax(0,52fr) minmax(0,25fr)!important;grid-template-rows:minmax(0,1fr)!important;flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;gap:5px!important;overflow:hidden!important;align-items:stretch!important;}
+    #modal.worldcupMode .wcEventBody .wcEventGrid > * {width:auto!important;height:100%!important;min-height:0!important;max-height:100%!important;min-width:0!important;contain:none!important;margin:0!important;order:initial!important;grid-row:1!important;box-sizing:border-box;}
+    #modal.worldcupMode .wcEventBody .wcEventSummary {grid-column:1!important;display:flex!important;flex-direction:column!important;gap:5px!important;overflow:auto!important;padding:6px!important;}
+    #modal.worldcupMode .wcEventBody .wcEventSummary .wcTop3Card {flex:0 0 auto!important;min-height:0!important;height:auto!important;overflow:visible!important;padding:6px!important;}
+    #modal.worldcupMode .wcEventBody .wcEventSummary .wcTop3List {flex:0 0 auto!important;min-height:0!important;height:auto!important;}
+    #modal.worldcupMode .wcEventBody .wcEventSummary .wcTop3Empty {min-height:32px!important;height:auto!important;}
+    #modal.worldcupMode .wcEventBody .wcEventCenter {grid-column:2!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;}
+    #modal.worldcupMode .wcEventBody .wcEventPlayersPanel {grid-column:3!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;}
+    #modal.worldcupMode .wcEventBody .wcMatchesHeader,#modal.worldcupMode .wcEventBody .wcPlayersHeader {min-height:32px!important;padding:5px 8px!important;flex:0 0 auto!important;}
+    #modal.worldcupMode .wcEventBody .wcMatchesHeader .title,#modal.worldcupMode .wcEventBody .wcPlayersHeader .title {font-size:15px!important;}
+    #modal.worldcupMode .wcEventBody .wcMatchesTitleEvent,#modal.worldcupMode .wcEventBody .wcPlayersTitleEvent {display:none!important;}
+    #modal.worldcupMode .wcEventBody .wcEventCenter #wcMatchesList {display:flex!important;flex-direction:column!important;flex:1 1 0!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;touch-action:pan-y;gap:3px!important;margin:4px!important;padding:0 2px 2px!important;}
+    #modal.worldcupMode .wcEventBody #wcMatchesList > * {flex:0 0 auto!important;}
+    #modal.worldcupMode .wcEventBody .wcEventCenter .wcPickRow {grid-template-columns:20px minmax(0,1fr) 76px minmax(0,1fr) minmax(88px,auto)!important;gap:3px!important;min-height:40px!important;padding:3px 5px!important;align-items:center!important;}
+    #modal.worldcupMode .wcEventBody .wcMatchNo {color:#a8d7ff;text-align:center;font-size:11px;font-weight:900;}
+    #modal.worldcupMode .wcEventBody .wcPickRow .teamName {white-space:normal!important;overflow-wrap:anywhere!important;overflow:visible!important;text-overflow:clip!important;font-size:13px!important;line-height:1.12!important;min-width:0!important;}
+    #modal.worldcupMode .wcEventBody .wcPickRow .wcHomeTeam {text-align:right;justify-content:flex-end;}
+    #modal.worldcupMode .wcEventBody .wcPickRow .wcAwayTeam {text-align:left;justify-content:flex-start;}
+    #modal.worldcupMode .wcEventBody .wcPickRow .scoreBox {display:flex!important;justify-content:center!important;gap:3px!important;min-width:0!important;}
+    #modal.worldcupMode .wcEventBody .wcEventCenter .wcPickRow .scoreInput {box-sizing:border-box;width:32px!important;min-width:0!important;height:29px!important;padding:0!important;font-size:16px!important;background:#f4f8ff!important;color:#07192e!important;border-radius:6px!important;}
+    #modal.worldcupMode .wcEventBody .wcPickRow .scoreInput:disabled {background:#a1b3c9!important;}
+    #modal.worldcupMode .wcEventBody .wcEventCenter .wcPickRow .resultPill {min-width:0!important;font-size:10px!important;line-height:1.12!important;padding:3px!important;margin:0!important;text-align:center!important;white-space:normal!important;gap:3px!important;justify-content:center!important;overflow-wrap:anywhere!important;}
+    #modal.worldcupMode .wcEventBody .wcPickRow .resultPill .dot {width:9px!important;height:9px!important;min-width:9px!important;min-height:9px!important;flex-basis:9px!important;}
+    #modal.worldcupMode .wcEventBody .wcEventFooter {padding:2px 5px 5px!important;margin:0!important;flex:0 0 auto!important;}
+    #modal.worldcupMode .wcEventBody .wcEventFooter .wcDeadlineBox {min-height:29px!important;margin:2px 0!important;padding:3px!important;font-size:12px!important;border-radius:8px!important;}
+    #modal.worldcupMode .wcEventBody .wcEventFooter .wcPlayerSaveBar {min-height:34px!important;margin:2px 0 0!important;padding:0!important;background:transparent!important;border:0!important;}
+    #modal.worldcupMode .wcEventBody .wcEventFooter .wcDeadlineBox[style*="display: none"], #modal.worldcupMode .wcEventBody .wcEventFooter .wcPlayerSaveBar[style*="display: none"] {display:none!important;}
+    #modal.worldcupMode .wcEventBody #wcSavePicksBtn {min-height:32px!important;max-height:36px!important;padding:3px 10px!important;font-size:13px!important;}
+    #modal.worldcupMode .wcEventBody .wcEventPlayersPanel #wcPlayersList {flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:auto!important;padding:5px!important;gap:4px!important;}
+    #modal.worldcupMode .wcEventBody .wcEventPlayersPanel .playerRow {flex:0 0 auto!important;min-height:34px!important;font-size:13px!important;padding:5px!important;}
+    @media (max-width:980px), (max-height:620px) {
+      #modal.worldcupMode:has(.wcEventBody) .modalCard {width:100vw!important;height:100dvh!important;max-width:100vw!important;max-height:100dvh!important;border-radius:0!important;}
+      #modal.worldcupMode .wcEventBody .wcEventStatusBar {grid-template-columns:repeat(4,minmax(0,1fr))!important;}
+      #modal.worldcupMode .wcEventBody .wcEventDropdown {grid-column:1/4!important;}
+      #modal.worldcupMode .wcEventBody .wcEventStatusBar > .chip {font-size:10px!important;min-height:26px!important;padding:3px!important;}
+      #modal.worldcupMode .wcEventBody .wcEventStatusBar > .wcEventStatusChip {min-height:34px!important;display:flex!important;align-items:center!important;justify-content:center!important;}
+      #modal.worldcupMode .wcEventBody .wcQuickToggle {flex-wrap:wrap;gap:2px;}
+      #modal.worldcupMode .wcEventBody .wcQuickToggleLabel {font-size:9px;white-space:nowrap;}
+      #modal.worldcupMode .wcEventBody .wcTopActionBar .wcBtnImg {font-size:clamp(10px,2.7vw,12px)!important;min-height:32px!important;flex:1 1 21%!important;}
+      #modal.worldcupMode .wcEventBody .wcEventTabs {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:0 0 auto;}
+      #modal.worldcupMode .wcEventTabs button {min-width:0;min-height:32px;padding:4px;border:1px solid #326498;border-radius:8px;background:#102b4b;color:#e6f4ff;font-size:13px;font-weight:900;}
+      #modal.worldcupMode .wcEventTabs button[aria-pressed=true] {background:linear-gradient(#087ce0,#03458e);border-color:#65c7ff;color:white;}
+      #modal.worldcupMode .wcEventBody .wcEventGrid {grid-template-columns:minmax(0,1fr)!important;}
+      #modal.worldcupMode .wcEventBody .wcEventGrid > * {grid-column:1!important;grid-row:1!important;}
+      #modal.worldcupMode .wcEventBody[data-event-tab=typing] .wcEventGrid > :not(.wcEventCenter),
+      #modal.worldcupMode .wcEventBody[data-event-tab=players] .wcEventGrid > :not(.wcEventPlayersPanel),
+      #modal.worldcupMode .wcEventBody[data-event-tab=ranking] .wcEventGrid > :not(.wcEventSummary) {display:none!important;}
+      #modal.worldcupMode .wcEventBody .wcEventSummary .wcTop3Card {border:1px solid rgba(125,176,235,.16)!important;border-radius:10px!important;}
+      #modal.worldcupMode .wcEventBody .wcEventCenter .wcPickRow {grid-template-columns:16px minmax(0,1fr) 72px minmax(0,1fr)!important;grid-template-rows:auto auto;gap:1px 3px!important;min-height:43px!important;padding:3px!important;}
+      #modal.worldcupMode .wcEventBody .wcMatchNo {grid-row:1/3;}
+      #modal.worldcupMode .wcEventBody .wcEventCenter .wcPickRow .resultPill {grid-column:2/-1;grid-row:2;justify-self:center;padding:0 3px!important;min-height:0!important;border:0;background:transparent;line-height:1.05!important;}
+      #modal.worldcupMode .wcEventBody .wcPickRow .teamName {font-size:clamp(12px,3.4vw,16px)!important;}
+      #modal.worldcupMode .wcEventBody .wcEventPlayersPanel .badge {display:inline-flex!important;}
+      #modal.worldcupMode .wcEventBody .wcEventPlayersPanel .eyeBtn {width:32px!important;height:29px!important;font-size:14px!important;}
+      #modal.worldcupMode:has(.wcEventBody) .wcMobileKeypad {width:100%!important;min-width:0!important;max-width:100%!important;min-height:0!important;order:5;gap:2px!important;padding:3px!important;flex-wrap:nowrap!important;}
+      #modal.worldcupMode:has(.wcEventBody) .wcMobileKeypad .wcMobileKey {flex:1 1 0!important;min-width:0!important;width:0!important;padding:0!important;height:30px!important;font-size:15px!important;}
+    }
+    @media (orientation:landscape) and (max-width:980px) {
+      #modal.worldcupMode .wcEventBody .wcEventStatusBar {grid-template-columns:minmax(0,1.7fr) minmax(0,.9fr) repeat(4,minmax(0,1fr))!important;}
+      #modal.worldcupMode .wcEventBody .wcEventDropdown {grid-column:auto!important;}
+      #modal.worldcupMode .wcEventBody .wcTopActionBar .wcBtnImg {flex:1 1 0!important;}
+      #modal.worldcupMode .wcEventBody .wcEventCenter .wcPickRow {grid-template-columns:20px minmax(0,1fr) 76px minmax(0,1fr) minmax(90px,auto)!important;grid-template-rows:auto!important;}
+      #modal.worldcupMode .wcEventBody .wcMatchNo {grid-row:1;}
+      #modal.worldcupMode .wcEventBody .wcEventCenter .wcPickRow .resultPill {grid-column:5;grid-row:1;}
+    }
+    @media (max-width:420px) {
+      #modal.worldcupMode .wcEventBody .wcTopActionBar .wcBtnImg .appBtnIcon {display:none!important;}
+      #modal.worldcupMode .wcEventBody .wcQuickToggleTrack {width:26px;flex-basis:26px;}
+      #modal.worldcupMode .wcEventBody .wcQuickToggleInput:checked + .wcQuickToggleTrack .wcQuickToggleKnob {transform:translateX(9px);}
+    }
+
   `;
   document.head.appendChild(st);
 }
@@ -7469,27 +7570,13 @@ async function wcOpenEventSettingsModal(){
   modalOpen(getLang()==='en' ? 'Event settings' : 'Ustawienia Eventu', body);
   const wcModal = el('modal');
   if(wcModal) wcModal.classList.add('worldcupMode');
-  if(!document.getElementById('event1020Portrait')){
-    const style=document.createElement('style'); style.id='event1020Portrait'; style.textContent=`
-    @media (orientation:portrait) and (max-width:980px){
-      #modal.worldcupMode .modalCard{width:100vw!important;height:100dvh!important;max-height:100dvh!important;max-width:100vw!important;}
-      #modal.worldcupMode .modalBody{overflow-y:auto!important;overflow-x:hidden!important;min-height:0!important;}
-      #modal.worldcupMode .wcEventGrid{display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;}
-      #modal.worldcupMode .wcEventGrid > *{width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;}
-      #modal.worldcupMode .wcEventCenter{order:1!important;overflow:visible!important;}
-      #modal.worldcupMode .wcEventPlayersPanel{order:2!important;min-height:0!important;}
-      #modal.worldcupMode .wcEventSummary{order:3!important;}
-      #modal.worldcupMode #wcMatchesList{height:auto!important;max-height:none!important;overflow:visible!important;}
-      #modal.worldcupMode .wcEventStatusBar{display:flex!important;flex-wrap:wrap!important;}
-      #modal.worldcupMode .wcEventDropdown{min-width:0!important;max-width:100%!important;}
-    }`; document.head.appendChild(style);
-  }
+
 }
 function wcBuildShell(config=wcCurrentEventConfig()){
   wcEnsureEventStyles();
   const eventConfig = config || wcCurrentEventConfig();
   const eventNameSafe = escapeHtml(eventConfig.name || wcEventName());
-  const body=document.createElement('div'); body.className='wcEventBody col'; body.style.gap='12px';
+  const body=document.createElement('div'); body.className='wcEventBody col'; body.dataset.eventTab='typing'; body.style.gap='12px';
   const top=document.createElement('div'); top.className='panel wcEventStatusBar'; top.style.flexWrap='wrap'; top.style.gap='10px'; top.style.alignItems='center';
   const eventDefinitions = wcGetEventDefinitions();
   const selectedEventId = wcCurrentEventId();
@@ -7538,7 +7625,7 @@ function wcBuildShell(config=wcCurrentEventConfig()){
     <div class="chip">Punkty: <span id="wcMyPoints">0</span></div>`;
   const topActions = document.createElement('div');
   topActions.id = 'wcTopActionBar';
-  topActions.className = 'panel wcTopActionBar';
+  topActions.className = 'panel wcTopActionBar' + (isAdmin() ? '' : ' playerOnly');
   const adminBtns = document.createElement('div');
   adminBtns.className = 'wcAdminButtons wcTopAdminButtons';
   const wcSaveRoundButton = wcMakeImgButton('btn_zapisz_kolejke.png', 'wcSaveRoundBtn', getLang()==='en'?'Save round':'Zapisz kolejkę');
@@ -7553,7 +7640,24 @@ function wcBuildShell(config=wcCurrentEventConfig()){
   const back = wcMakeImgButton('btn_cofnij.png', 'wcBackBtn', getLang()==='en'?'Back':'Cofnij', ()=>{ if(!closeEmbeddedEventsHost()) modalClose(); });
   const exit = wcMakeImgButton('btn_wyjscie.png', 'wcExitBtn', getLang()==='en'?'Exit':'Wyjście', ()=>{ if(!closeEmbeddedEventsHost()){ modalClose(); showScreen('room'); } });
   topActions.append(adminBtns, back, exit);
-  body.append(top, topActions);
+  const tabs = document.createElement('nav');
+  tabs.className = 'wcEventTabs';
+  tabs.setAttribute('aria-label', getLang()==='en' ? 'Event sections' : 'Sekcje Eventu');
+  const sections = [['typing','Typowanie','Picks'],['players','Gracze','Players'],['ranking','Ranking','Ranking']];
+  sections.forEach(([key,pl,en])=>{
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.eventTab = key;
+    button.textContent = getLang()==='en' ? en : pl;
+    button.setAttribute('aria-pressed', String(key==='typing'));
+    button.addEventListener('click', ()=>{
+      wcHideMobileScoreKeyboard();
+      body.dataset.eventTab = key;
+      tabs.querySelectorAll('button').forEach(tab=>tab.setAttribute('aria-pressed', String(tab===button)));
+    });
+    tabs.appendChild(button);
+  });
+  body.append(top, topActions, tabs);
 
   const grid = document.createElement('div');
   grid.className='wcEventGrid';
@@ -8419,6 +8523,7 @@ async function renderWorldCupEvent(){
     enabled: storedEventConfig.enabled !== false && !state.ended
   };
   window.__wcEventConfig = eventConfig;
+  wcHideMobileScoreKeyboard();
   const body = wcBuildShell(eventConfig);
   modalOpen(eventConfig.name, body);
   const wcModal = el('modal');
@@ -8576,7 +8681,13 @@ async function renderWorldCupEvent(){
   }else{
     matches.forEach((m,idx)=>{
       const row = document.createElement('div'); row.className='matchRow wcPickRow'; row.dataset.matchId = m.id; row.style.gridTemplateColumns='1fr 120px 140px';
-      const teams = document.createElement('div'); teams.className='team'; teams.innerHTML = `<span class="teamName">${idx+1}. ${m.home} — ${m.away}</span>`;
+      const number = document.createElement('span'); number.className='wcMatchNo'; number.textContent=String(idx+1);
+      const makeTeam = (name,side)=>{
+        const team=document.createElement('div'); team.className='team wc'+side+'Team';
+        const label=document.createElement('span'); label.className='teamName'; label.textContent=name; team.appendChild(label);
+        return team;
+      };
+      const homeTeam=makeTeam(m.home,'Home'), awayTeam=makeTeam(m.away,'Away');
       const pick = document.createElement('div'); pick.className='scoreBox';
       const p1=document.createElement('input'); p1.type='text'; p1.inputMode='numeric'; p1.pattern='[0-9]*'; p1.maxLength=2; p1.className='scoreInput wcPickHome'; p1.value = myPicks[m.id]?.home ?? ''; p1.oninput=()=>{ p1.value=String(p1.value||'').replace(/\D/g,'').slice(0,2); updateWcSavePicksButton(); };
       const sep=document.createElement('span'); sep.className='sep'; sep.textContent=':';
@@ -8601,7 +8712,7 @@ async function renderWorldCupEvent(){
       }else{
         info.textContent = getLang()==='en' ? 'Awaiting result' : 'Czeka na wynik';
       }
-      row.append(teams,pick,info); list.appendChild(row);
+      row.append(number,homeTeam,pick,awayTeam,info); list.appendChild(row);
     });
     wcAttachMobileScoreKeyboard(body);
   }
@@ -12405,7 +12516,7 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ try{ u
 (async()=>{
   try{
     setBg(BG_HOME);
-    setFooter(`Mariusz Gębka • EVENTY v1020`);
+    setFooter(`Mariusz Gębka • EVENTY v1021`);
     setSplash(`BUILD ${BUILD}\nŁadowanie Firebase…`);
 
     await initFirebase();

@@ -1,5 +1,5 @@
-// Specjalne Eventy Typera Service Worker (v1020)
-const BUILD = '1020';
+// Specjalne Eventy Typera Service Worker (v1021)
+const BUILD = '1021';
 const CACHE_PREFIX = 'typer-events-cache-';
 const CACHE_NAME = `${CACHE_PREFIX}${BUILD}`;
 const VERSIONED_INDEX = `./index.html?v=${BUILD}`;
