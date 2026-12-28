@@ -1,5 +1,5 @@
 // BUILD number shown under the logo (cache-bust + version label)
-const BUILD = 1019;
+const BUILD = 1020;
 const SEASON_ROUNDS = 20;
 const KEY_SEEN_EVENT_PREFIX = "typer_seen_event_v1";
 const EVENT_EMBEDDED_MODE = new URLSearchParams(window.location.search).get('embedded') === '1';
@@ -7469,6 +7469,21 @@ async function wcOpenEventSettingsModal(){
   modalOpen(getLang()==='en' ? 'Event settings' : 'Ustawienia Eventu', body);
   const wcModal = el('modal');
   if(wcModal) wcModal.classList.add('worldcupMode');
+  if(!document.getElementById('event1020Portrait')){
+    const style=document.createElement('style'); style.id='event1020Portrait'; style.textContent=`
+    @media (orientation:portrait) and (max-width:980px){
+      #modal.worldcupMode .modalCard{width:100vw!important;height:100dvh!important;max-height:100dvh!important;max-width:100vw!important;}
+      #modal.worldcupMode .modalBody{overflow-y:auto!important;overflow-x:hidden!important;min-height:0!important;}
+      #modal.worldcupMode .wcEventGrid{display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;}
+      #modal.worldcupMode .wcEventGrid > *{width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;}
+      #modal.worldcupMode .wcEventCenter{order:1!important;overflow:visible!important;}
+      #modal.worldcupMode .wcEventPlayersPanel{order:2!important;min-height:0!important;}
+      #modal.worldcupMode .wcEventSummary{order:3!important;}
+      #modal.worldcupMode #wcMatchesList{height:auto!important;max-height:none!important;overflow:visible!important;}
+      #modal.worldcupMode .wcEventStatusBar{display:flex!important;flex-wrap:wrap!important;}
+      #modal.worldcupMode .wcEventDropdown{min-width:0!important;max-width:100%!important;}
+    }`; document.head.appendChild(style);
+  }
 }
 function wcBuildShell(config=wcCurrentEventConfig()){
   wcEnsureEventStyles();
@@ -12375,36 +12390,12 @@ function initRoomColumnHeightSync(){
 
 
 // ===== ORIENTATION (phones: landscape-first) =====
-function shouldLockLandscape(){
-  const active = document.querySelector('.screen.active')?.id || '';
-  const lockScreens = new Set(["room","results","league","worldcup"]);
-  const isMobile = window.matchMedia && window.matchMedia("(max-width: 980px)").matches;
-  return isMobile && lockScreens.has(active);
-}
-
-async function applyOrientationPreference(){
-  try{
-    const shouldLock = shouldLockLandscape();
-    if(screen.orientation && screen.orientation.lock){
-      if(shouldLock) await screen.orientation.lock('landscape');
-      else if(screen.orientation.unlock) screen.orientation.unlock();
-    }
-  }catch(e){}
-}
-
 function updateLandscapeLock(){
   const overlay = el("rotateOverlay");
   if(overlay) overlay.style.display = "none";
-  document.body.classList.remove("lockedPortrait");
-  const active = document.querySelector('.screen.active')?.id || '';
-  const lockScreens = new Set(["room","results","league","worldcup"]);
-  const isMobile = window.matchMedia && window.matchMedia("(max-width: 980px)").matches;
-  const isPortrait = window.matchMedia && window.matchMedia("(orientation: portrait)").matches;
-  const shouldForce = !!(isMobile && isPortrait && lockScreens.has(active));
-  document.body.classList.toggle("forceLandscapeUI", shouldForce);
-  try{ if(shouldForce && document.documentElement.requestFullscreen && !document.fullscreenElement){ document.documentElement.requestFullscreen().catch(()=>{}); } }catch(e){}
-  try{ applyOrientationPreference(); }catch(e){}
+  document.body.classList.remove("lockedPortrait", "forceLandscapeUI");
 }
+try{ screen.orientation?.unlock?.(); }catch(e){}
 
 window.addEventListener("resize", ()=>{ try{ updateLandscapeLock(); syncRoomColumnsToLeftHeight(); }catch(e){} }, {passive:true});
 window.addEventListener("orientationchange", ()=>{ setTimeout(()=>{ try{ updateLandscapeLock(); syncRoomColumnsToLeftHeight(); }catch(e){} }, 60); });
@@ -12414,7 +12405,7 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ try{ u
 (async()=>{
   try{
     setBg(BG_HOME);
-    setFooter(`Mariusz Gębka • EVENTY v1019`);
+    setFooter(`Mariusz Gębka • EVENTY v1020`);
     setSplash(`BUILD ${BUILD}\nŁadowanie Firebase…`);
 
     await initFirebase();
@@ -12446,7 +12437,7 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ try{ u
       await openRoom(roomCode, {force:true, silent:true});
       await openWorldCupEvent();
       document.documentElement.classList.remove('eventEmbeddedBoot');
-      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      
       try{ window.parent.postMessage({type:'TYPER_SPECIAL_EVENTS_READY'}, window.location.origin); }catch(e){}
       return;
     }
