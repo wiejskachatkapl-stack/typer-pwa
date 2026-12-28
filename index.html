@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <meta content="#08122a" name="theme-color"/>
-    <title>Typer (BUILD 4011)</title>
-<link href="manifest.json?v=4011" rel="manifest"/>
+    <title>Typer (BUILD 4012)</title>
+<link href="manifest.json?v=4012" rel="manifest"/>
 <link href="favicon-32x32.png?v=4002" rel="icon" sizes="32x32" type="image/png"/>
 <link href="favicon-16x16.png?v=4002" rel="icon" sizes="16x16" type="image/png"/>
 <link href="apple-touch-icon.png?v=4002" rel="apple-touch-icon" sizes="180x180"/>
@@ -15,7 +15,7 @@
 <meta content="TYPER" name="apple-mobile-web-app-title"/>
 <script id="typerCacheBoot">
 (() => {
-  const BUILD = "4011";
+  const BUILD = "4012";
   const URL_BUILD = new URL(location.href).searchParams.get("v");
   // Każda wersja uruchamia się z własnym adresem. Stary service worker nie może
   // zwrócić poprzedniego index.html pod tym samym URL-em.
@@ -3058,9 +3058,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
   <div class="tabStats"><span><span class="label-pl">Miejsce</span><span class="label-en">Place</span> <b id="tabPlace">—</b></span><span><span class="label-pl">Punkty</span><span class="label-en">Points</span> <b id="tabPoints">—</b></span></div>
   <button type="button" data-room-tab="typing" aria-selected="true"><span class="label-pl">⚽ Typowanie</span><span class="label-en">⚽ Picks</span></button>
   <button type="button" data-room-tab="players" aria-selected="false"><span class="label-pl">♟ Gracze</span><span class="label-en">♟ Players</span></button>
-  <button type="button" data-room-tab="rankings" aria-selected="false"><span class="label-pl">🏆 Rankingi</span><span class="label-en">🏆 Rankings</span></button>
   <button type="button" id="roomTabEvent"><span class="label-pl">▣ Eventy</span><span class="label-en">▣ Events</span></button>
-  <button type="button" data-room-tab="more" aria-selected="false"><span class="label-pl">☰ Więcej</span><span class="label-en">☰ More</span></button>
 </nav>
 <!-- LEFT -->
 <div class="leftBar panel">
@@ -3085,46 +3083,41 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
         </div>
       </div>
     </div>
-    <div class="roomTopDetails">
-      <div class="roomTopName" id="roomName">—</div>
-      <div class="roomTopAdmin"><span id="t_admin">Admin</span>: <span id="roomAdmin">—</span></div>
-      <div class="roomCodeBlock">
-        <div class="row roomCodeRow">
-          <div class="chip" style="flex:1;justify-content:space-between;">
-            <span id="t_code">Kod</span>: <span id="roomCode">—</span>
-          </div>
-        </div>
-        <div class="row roomCodeActions" style="gap:10px;justify-content:flex-start;align-items:center;">
-          <button aria-label="Opuść pokój" class="imgBtn sysBtn small modernRoomBtn danger" id="btnLeave" title="Opuść pokój" type="button"><span class="btnIcon ico-leave" aria-hidden="true"></span><span class="label-pl">Opuść pokój</span><span class="label-en">Leave room</span></button>
-          <div class="leftDeleteRoomCard" id="leftDeleteRoomCard" style="display:none">
-            <button aria-label="Usuń pokój" class="imgBtn sysBtn small modernRoomBtn danger" id="btnDeleteRoom" title="Usuń pokój" type="button"><span class="btnIcon ico-trash" aria-hidden="true"></span><span class="label-pl">Usuń pokój</span><span class="label-en">Delete room</span></button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div hidden><span id="t_admin">Admin</span>: <span id="roomAdmin">—</span></div>
 </div>
 
   <!-- BUILD 3013: Event + tabela ligi + ranking w jednym rzędzie -->
   <div class="panel leftProfileInfo roomQuickMenu" id="roomProfileInfoCard">
     <button aria-label="Event Specjalny" class="imgBtn sysBtn small modernRoomBtn event" id="btnSubstitute" title="Event Specjalny" type="button"><span class="btnIcon ico-event" aria-hidden="true"></span><span class="label-pl">EVENT SPECJALNY</span><span class="label-en">SPECIAL EVENT</span></button>
 
-    <button class="imgBtn sysBtn small modernRoomBtn info" id="btnRulesFromRoom" type="button"><span class="btnIcon ico-rules" aria-hidden="true"></span><span class="label-pl">Regulamin</span><span class="label-en">Rules</span></button>
+    
   </div>
-<div class="rightBottomStack">
-  <div class="panel rightBottomMessages">
-    <button class="imgBtn sysBtn modernRoomBtn info" id="btnMessagesFromRoom" style="position:relative" type="button"><span class="msgBadge" id="msgBadge">!</span><span class="btnIcon ico-msg" aria-hidden="true"></span><span class="label-pl">Wiadomości</span><span class="label-en">Messages</span></button>
-    <button class="imgBtn sysBtn modernRoomBtn danger" id="btnExitFromRoomRight" type="button"><span class="btnIcon ico-exit" aria-hidden="true"></span><span class="label-pl">Wyjście</span><span class="label-en">Exit</span></button>
-  </div>
-</div>
+
   <!-- back button removed (back is now on the right as "Wyjście") -->
 </div>
-<div class="panel roomRankTab">    <button class="imgBtn sysBtn small modernRoomBtn info" id="btnLeagueFromRoom" type="button"><span class="btnIcon ico-table" aria-hidden="true"></span><span class="label-pl">Tabela ligi</span><span class="label-en">League table</span></button>
-    <button class="imgBtn sysBtn small modernRoomBtn rank" id="btnAllRankingFromRoom" type="button"><span class="btnIcon ico-rank" aria-hidden="true"></span><span class="label-pl">Ranking wszechczasów</span><span class="label-en">All-time ranking</span></button>
-</div>
+
 <!-- MIDDLE -->
 <div class="mid">
 <button id="btnRoomFocusToggle" class="roomFocusToggle" type="button" aria-label="Ukryj panele" title="Ukryj panele"><span class="roomFocusToggleIcon" aria-hidden="true">«</span></button>
 <div class="panel midHead">
+<div class="roomCompactDetails">
+  <div class="roomCompactIdentity">
+    <div class="roomCompactName"><span class="label-pl">Pokój:</span><span class="label-en">Room:</span> <strong id="roomName">—</strong></div>
+    <div class="roomCompactCode"><span id="t_code">Kod</span>: <strong id="roomCode">—</strong></div>
+  </div>
+  <div class="roomCompactActions">
+    <div class="roomCompactGroup roomCompactRanks">
+      <button class="imgBtn sysBtn small modernRoomBtn info" id="btnLeagueFromRoom" type="button"><span class="btnIcon ico-table" aria-hidden="true"></span><span class="label-pl">Tabela ligi</span><span class="label-en">League table</span></button>
+      <button class="imgBtn sysBtn small modernRoomBtn rank" id="btnAllRankingFromRoom" type="button"><span class="btnIcon ico-rank" aria-hidden="true"></span><span class="label-pl">Ranking wszechczasów</span><span class="label-en">All-time ranking</span></button>
+      <button class="imgBtn sysBtn small modernRoomBtn info" id="btnRulesFromRoom" type="button"><span class="btnIcon ico-rules" aria-hidden="true"></span><span class="label-pl">Regulamin</span><span class="label-en">Rules</span></button>
+    </div>
+    <div class="roomCompactGroup roomCompactManage">
+      <button aria-label="Opuść pokój" class="imgBtn sysBtn small modernRoomBtn danger" id="btnLeave" title="Opuść pokój" type="button"><span class="btnIcon ico-leave" aria-hidden="true"></span><span class="label-pl">Opuść pokój</span><span class="label-en">Leave room</span></button>
+      <div id="leftDeleteRoomCard" class="roomCompactDelete" style="display:none"><button aria-label="Usuń pokój" class="imgBtn sysBtn small modernRoomBtn danger" id="btnDeleteRoom" title="Usuń pokój" type="button"><span class="btnIcon ico-trash" aria-hidden="true"></span><span class="label-pl">Usuń pokój</span><span class="label-en">Delete room</span></button></div>
+      <button class="imgBtn sysBtn modernRoomBtn danger" id="btnExitFromRoomRight" type="button"><span class="btnIcon ico-exit" aria-hidden="true"></span><span class="label-pl">Wyjście</span><span class="label-en">Exit</span></button>
+    </div>
+  </div>
+</div>
 <div class="row">
 <div class="roomMatchesHeading">
 <div class="title" id="t_matches">Spotkania</div>
@@ -3468,7 +3461,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
       showErr("unhandledrejection", String(e?.reason?.message || e?.reason || e));
     });
   </script>
-<script src="./app.js?v=4011" type="module"></script>
+<script src="./app.js?v=4012" type="module"></script>
 <script>
   // BUILD 7024: usuń placeholdery reklam ("dummyAdOne"/"dummyAdTwo") jeśli gdziekolwiek się pojawią
   document.addEventListener('DOMContentLoaded', () => {
@@ -3488,7 +3481,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=4011', { updateViaCache: 'none' }).catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=4012', { updateViaCache: 'none' }).catch(() => {});
     });
   }
 </script>
@@ -7068,7 +7061,7 @@ body.room-screen-active #room #roomLayout[data-tab]{display:grid !important;grid
 body.room-screen-active #room #roomLayout[data-tab] > :is(.leftBar,.mid,.rightBar,.roomRankTab){display:none !important;grid-column:1 !important;grid-row:2 !important;height:100% !important;min-height:0 !important;max-height:100% !important;width:100% !important;max-width:none !important;overflow:auto !important;}
 body.room-screen-active #room #roomLayout[data-tab=typing] > .mid{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;grid-template-rows:auto minmax(0,1fr) auto !important;gap:4px !important;padding:0 !important;overflow:hidden !important;}
 body.room-screen-active #room #roomLayout[data-tab=players] > .rightBar{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;grid-template-rows:auto minmax(0,1fr) !important;gap:8px !important;padding:8px !important;}
-body.room-screen-active #room #roomLayout[data-tab=more] > .leftBar,body.room-screen-active #room #roomLayout[data-tab=rankings] > .roomRankTab{display:flex !important;flex-direction:column !important;gap:10px !important;padding:10px !important;}
+
 body.room-screen-active #room #roomLayout[data-tab] .roomFocusToggle,body.room-screen-active #room #roomLayout[data-tab] .seasonTop3Mobile,body.room-screen-active #room #roomLayout[data-tab] .liveRoundTop3Mobile{display:none !important;}
 body.room-screen-active #room #roomLayout[data-tab] .midHead{grid-column:1/-1 !important;grid-row:1 !important;display:block !important;min-height:0 !important;height:auto !important;padding:3px 6px !important;}
 body.room-screen-active #room #roomLayout[data-tab] #matchesList{grid-column:1/-1 !important;grid-row:2 !important;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-auto-flow:column !important;grid-template-rows:repeat(5,minmax(39px,1fr)) !important;align-content:stretch !important;gap:4px !important;height:100% !important;min-height:0 !important;max-height:100% !important;padding:2px !important;overflow:auto !important;touch-action:pan-y !important;background:#061426 !important;}
@@ -7097,7 +7090,7 @@ body.room-screen-active #room #roomLayout[data-tab] .roomRankTab button{min-heig
 
 <style id="build4010-responsive">
 #room .tabStats{display:none}
-body.room-screen-active #room #roomLayout[data-tab=more] > .leftBar{justify-content:flex-start!important;align-content:start!important;gap:6px!important}
+
 body.room-screen-active #room #roomLayout[data-tab] .roomQuickMenu,body.room-screen-active #room #roomLayout[data-tab] .rightBottomStack,body.room-screen-active #room #roomLayout[data-tab] .rightBottomMessages{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:6px!important;min-height:0!important;height:auto!important;max-height:none!important;margin:0!important;padding:5px!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-start!important}
 body.room-screen-active #room #roomLayout[data-tab] .roomQuickMenu button,body.room-screen-active #room #roomLayout[data-tab] .rightBottomMessages button{flex:1 1 130px!important;min-height:40px!important;height:auto!important;width:auto!important;max-width:none!important;margin:0!important}
 #league .leagueWrap .leagueTop{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;margin:0 0 6px!important;padding:4px!important;min-height:0!important;height:auto!important}
@@ -7159,7 +7152,7 @@ body.room-screen-active #room #roomLayout[data-tab] #matchActionsPanel > button:
 body.room-screen-active #room #roomLayout[data-tab] #matchActionsPanel > button:disabled .btnIcon{opacity:.55!important;}
 </style>
 
-<style id="build4011-compact-round-header">
+<style id="build4012-compact-round-header">
 /* One compact row: season/round on the left, add-round action on the right. */
 body.room-screen-active #room #roomLayout[data-tab=typing] .midHead {padding:4px 6px!important;}
 body.room-screen-active #room #roomLayout[data-tab=typing] .midHead > .row {
@@ -7210,6 +7203,46 @@ body.room-screen-active #room #roomLayout[data-tab=typing] .midHead #btnAddQueue
 body.room-screen-active #room #roomLayout[data-tab=typing] .midHead #btnAddQueue:is([style*="display:none"],[style*="display: none"],[hidden]),
 body.room-screen-active #room #roomLayout[data-tab=typing] .midHead .roomTopBtns:has(#btnAddQueue:is([style*="display:none"],[style*="display: none"],[hidden])) {display:none!important;}
 body.room-screen-active #room #roomLayout[data-tab=typing] .midHead > .row:has(#btnAddQueue:not([style*="display:none"]):not([style*="display: none"]):not([hidden])) > .roomMatchCountChip {display:none!important;}
+</style>
+
+
+<style id="build4012-room-controls">
+/* Only the typing view: all room controls stay above the list. */
+body.room-screen-active #room #roomLayout[data-tab=typing] .midHead {display:flex!important;flex-direction:column!important;gap:4px!important;min-height:0!important;height:auto!important;overflow:visible!important;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactDetails {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px;min-width:0;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactIdentity {display:flex;align-items:stretch;gap:4px;min-width:0;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactIdentity > div {display:flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;min-width:0;min-height:28px;padding:3px 6px;border:1px solid #326498;border-radius:8px;background:#102b4b;color:#e8f4ff;font-size:clamp(10px,2.9vw,13px);line-height:1.15;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactName {flex:1 1 0;overflow:hidden;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactName strong {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactCode {flex:0 0 auto;white-space:nowrap;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactCode strong {color:#ffdf46;letter-spacing:.4px;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactActions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;min-width:0;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactGroup {display:flex;align-items:stretch;gap:4px;min-width:0;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactGroup > * {flex:1 1 0!important;min-width:0!important;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactDelete {align-items:stretch;min-width:0;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactDelete:is([style*="display:none"],[style*="display: none"],[hidden]),
+body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactDelete button:is([style*="display:none"],[style*="display: none"],[hidden]) {display:none!important;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactGroup button {display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;height:30px!important;min-height:30px!important;max-height:30px!important;margin:0!important;padding:2px 3px!important;border-radius:8px!important;gap:3px!important;font-size:clamp(9px,1vw,12px)!important;line-height:1.02!important;white-space:normal!important;text-align:center!important;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactGroup button :is(.label-pl,.label-en) {min-width:0!important;white-space:normal!important;overflow-wrap:normal!important;line-height:1.04!important;text-align:center!important;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactGroup .btnIcon {width:12px!important;height:12px!important;flex:0 0 12px!important;margin:0!important;}
+#room .roomCompactDetails .label-en {display:none!important;}
+html[data-lang=en] #room .roomCompactDetails .label-en {display:inline!important;}
+html[data-lang=en] #room .roomCompactDetails .label-pl {display:none!important;}
+@media (max-width:980px) and (orientation:portrait) {
+  #room .roomTabs {grid-template-columns:repeat(12,minmax(0,1fr))!important;}
+  #room .roomTabs .tabIdentity {grid-column:1/5!important;}
+  #room .roomTabs .tabStats {grid-column:5/-1!important;}
+  #room .roomTabs > button {grid-column:span 4!important;min-height:36px!important;font-size:clamp(11px,3vw,15px)!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactDetails {grid-template-columns:minmax(0,1fr);}
+  body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactActions {grid-template-columns:minmax(0,1fr);}
+  body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactGroup button {font-size:clamp(10px,2.9vw,13px)!important;}
+}
+@media (max-width:700px) and (orientation:landscape) {
+  body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactDetails {grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:480px) and (orientation:portrait) {
+  body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactGroup .btnIcon {display:none!important;}
+}
 </style>
 
 </body>

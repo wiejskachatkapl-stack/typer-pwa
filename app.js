@@ -1,5 +1,5 @@
 // BUILD number shown under the logo (cache-bust + version label)
-const BUILD = 4011;
+const BUILD = 4012;
 const SEASON_ROUNDS = 18;
 const KEY_SEEN_EVENT_PREFIX = "typer_seen_event_v1";
 
@@ -8328,8 +8328,8 @@ async function openRoom(code, opts={}){
     if(el("btnEndRound")) el("btnEndRound").disabled = !(isAdmin() && matchesCache.length && allResultsComplete());
   });
 
-  // Wiadomości (czerwony wykrzyknik na btn_messages)
-  startMessagesListener();
+  // v4012: wiadomości nie są już dostępne z pokoju. Nie subskrybuj powiadomień.
+  stopMessagesListener();
 
   // Presence (online dot)
   startPresenceHeartbeat();
@@ -8398,6 +8398,7 @@ function syncActionButtons(){
   const delWrap = el("leftDeleteRoomCard");
   if(delWrap){
     delWrap.style.display = adm ? "flex" : "none";
+    delWrap.hidden = !adm;
   }
   if(btnDel){
     btnDel.style.display = adm ? "inline-flex" : "none";
@@ -10809,6 +10810,7 @@ window.closeModal = function(){
 function selectRoomTab(tab){
   const layout = document.getElementById('roomLayout');
   if(!layout) return;
+  if(!['typing','players'].includes(tab)) tab = 'typing';
   layout.dataset.tab = tab;
   layout.querySelectorAll('[data-room-tab]').forEach(btn=>btn.setAttribute('aria-selected', String(btn.dataset.roomTab===tab)));
 }

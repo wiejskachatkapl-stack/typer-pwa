@@ -1,5 +1,5 @@
-// Typer PWA Service Worker (BUILD 4011)
-const BUILD = '4011';
+// Typer PWA Service Worker (BUILD 4012)
+const BUILD = '4012';
 const CACHE_PREFIX = 'typer-cache-';
 const CACHE_NAME = `${CACHE_PREFIX}${BUILD}`;
 const VERSIONED_INDEX = `./index.html?v=${BUILD}`;
