@@ -1,5 +1,5 @@
 // BUILD number shown under the logo (cache-bust + version label)
-const BUILD = 4014;
+const BUILD = 4015;
 const SEASON_ROUNDS = 18;
 const KEY_SEEN_EVENT_PREFIX = "typer_seen_event_v1";
 
@@ -593,6 +593,13 @@ function applyMainSpecialEventsButtonState(anyActive){
   btn.classList.toggle('eventInactive', !active);
   btn.dataset.eventEnabled = active ? '1' : '0';
   btn.setAttribute('aria-disabled', btn.disabled ? 'true' : 'false');
+  // The Events tab mirrors the original access state, including the admin exception.
+  const eventTab = el('roomTabEvent');
+  if(eventTab){
+    eventTab.disabled = btn.disabled;
+    eventTab.setAttribute('aria-disabled', String(btn.disabled));
+    eventTab.dataset.eventEnabled = active ? '1' : '0';
+  }
 
   const labelPl = btn.querySelector('.label-pl');
   const labelEn = btn.querySelector('.label-en');
@@ -606,6 +613,10 @@ function applyMainSpecialEventsButtonState(anyActive){
       : (getLang()==='en' ? 'Events are inactive' : 'Eventy są nieaktywne'));
   btn.title = title;
   btn.setAttribute('aria-label', title);
+  if(eventTab){
+    eventTab.title = title;
+    eventTab.setAttribute('aria-label', title);
+  }
 }
 
 async function loadSpecialEventsStatusDefinitions(){

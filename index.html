@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <meta content="#08122a" name="theme-color"/>
-    <title>Typer (BUILD 4014)</title>
-<link href="manifest.json?v=4014" rel="manifest"/>
+    <title>Typer (BUILD 4015)</title>
+<link href="manifest.json?v=4015" rel="manifest"/>
 <link href="favicon-32x32.png?v=4002" rel="icon" sizes="32x32" type="image/png"/>
 <link href="favicon-16x16.png?v=4002" rel="icon" sizes="16x16" type="image/png"/>
 <link href="apple-touch-icon.png?v=4002" rel="apple-touch-icon" sizes="180x180"/>
@@ -15,7 +15,7 @@
 <meta content="TYPER" name="apple-mobile-web-app-title"/>
 <script id="typerCacheBoot">
 (() => {
-  const BUILD = "4014";
+  const BUILD = "4015";
   const URL_BUILD = new URL(location.href).searchParams.get("v");
   // Każda wersja uruchamia się z własnym adresem. Stary service worker nie może
   // zwrócić poprzedniego index.html pod tym samym URL-em.
@@ -3058,7 +3058,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
   <div class="tabStats"><span><span class="label-pl">Miejsce</span><span class="label-en">Place</span> <b id="tabPlace">—</b></span><span><span class="label-pl">Punkty</span><span class="label-en">Points</span> <b id="tabPoints">—</b></span></div>
   <button type="button" data-room-tab="typing" aria-selected="true"><span class="label-pl">⚽ Typowanie</span><span class="label-en">⚽ Picks</span></button>
   <button type="button" data-room-tab="players" aria-selected="false"><span class="label-pl">♟ Gracze</span><span class="label-en">♟ Players</span></button>
-  <button type="button" id="roomTabEvent"><span class="label-pl">▣ Eventy</span><span class="label-en">▣ Events</span></button>
+  <button type="button" id="roomTabEvent" disabled aria-disabled="true"><span class="label-pl">▣ Eventy</span><span class="label-en">▣ Events</span></button>
 </nav>
 <!-- LEFT -->
 <div class="leftBar panel">
@@ -3458,7 +3458,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
       showErr("unhandledrejection", String(e?.reason?.message || e?.reason || e));
     });
   </script>
-<script src="./app.js?v=4014" type="module"></script>
+<script src="./app.js?v=4015" type="module"></script>
 <script>
   // BUILD 7024: usuń placeholdery reklam ("dummyAdOne"/"dummyAdTwo") jeśli gdziekolwiek się pojawią
   document.addEventListener('DOMContentLoaded', () => {
@@ -3478,14 +3478,14 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=4014', { updateViaCache: 'none' }).catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=4015', { updateViaCache: 'none' }).catch(() => {});
     });
   }
 </script>
 <!-- BUILD corner -->
 <div aria-hidden="true" id="buildCorner">
 <img alt="" id="buildCornerLogo" src="ui/logo/logo_RNAPP.png"/>
-<div id="buildCornerText">Mariusz Gębka v.4014</div>
+<div id="buildCornerText">Mariusz Gębka v.4015</div>
 </div>
 
 <style>
@@ -7364,6 +7364,48 @@ body.room-screen-active #room #roomLayout[data-tab=players] .playersRoomActions 
 @media (max-width:480px) and (orientation:portrait) {
   body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactIdentity #btnExitFromRoomRight .btnIcon,
   body.room-screen-active #room #roomLayout[data-tab=players] .playersRoomActions .btnIcon {display:none!important;}
+}
+</style>
+
+
+<style id="build4015-compact-match-states">
+/* Unavailable controls never look like active blue actions, even on touch/hover. */
+body.room-screen-active #room #roomLayout button:disabled,
+body.room-screen-active #room #roomLayout button[aria-disabled="true"],
+#results.active button.modernAppBtn:disabled,
+#league.active button.modernAppBtn:disabled {
+  background:#303c4e!important;color:#9aa7b8!important;border-color:#485568!important;
+  opacity:1!important;filter:none!important;box-shadow:none!important;text-shadow:none!important;
+  transform:none!important;cursor:not-allowed!important;
+}
+body.room-screen-active #room #roomLayout button:is(:disabled,[aria-disabled="true"])::before,
+body.room-screen-active #room #roomLayout button:is(:disabled,[aria-disabled="true"])::after {
+  box-shadow:none!important;background:none!important;
+}
+body.room-screen-active #room #roomLayout button:is(:disabled,[aria-disabled="true"]) .btnIcon {
+  opacity:.6!important;filter:none!important;
+}
+/* Tab selection is distinct from action availability. */
+#room .roomTabs > button:not([aria-selected="true"]):not(:disabled) {
+  background:#0b2442!important;border-color:#285787!important;
+}
+#room .roomTabs > button[aria-selected="true"]:not(:disabled) {
+  background:linear-gradient(#087ce0,#03458e)!important;border-color:#65c7ff!important;
+}
+/* Portrait: keep team names and score font sizes; trim the row's vertical chrome. */
+@media (max-width:980px) and (orientation:portrait) {
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList {
+    grid-auto-rows:minmax(28px,auto)!important;gap:1px!important;padding:1px 2px!important;
+  }
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList .matchRow {
+    min-height:28px!important;padding:1px 3px!important;
+  }
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList .scoreInput {
+    height:24px!important;min-height:0!important;box-sizing:border-box!important;
+  }
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList .matchPickCol {
+    min-height:0!important;
+  }
 }
 </style>
 
