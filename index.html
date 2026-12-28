@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <meta content="#08122a" name="theme-color"/>
-    <title>Typer (BUILD 4012)</title>
-<link href="manifest.json?v=4012" rel="manifest"/>
+    <title>Typer (BUILD 4013)</title>
+<link href="manifest.json?v=4013" rel="manifest"/>
 <link href="favicon-32x32.png?v=4002" rel="icon" sizes="32x32" type="image/png"/>
 <link href="favicon-16x16.png?v=4002" rel="icon" sizes="16x16" type="image/png"/>
 <link href="apple-touch-icon.png?v=4002" rel="apple-touch-icon" sizes="180x180"/>
@@ -15,7 +15,7 @@
 <meta content="TYPER" name="apple-mobile-web-app-title"/>
 <script id="typerCacheBoot">
 (() => {
-  const BUILD = "4012";
+  const BUILD = "4013";
   const URL_BUILD = new URL(location.href).searchParams.get("v");
   // Każda wersja uruchamia się z własnym adresem. Stary service worker nie może
   // zwrócić poprzedniego index.html pod tym samym URL-em.
@@ -3461,7 +3461,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
       showErr("unhandledrejection", String(e?.reason?.message || e?.reason || e));
     });
   </script>
-<script src="./app.js?v=4012" type="module"></script>
+<script src="./app.js?v=4013" type="module"></script>
 <script>
   // BUILD 7024: usuń placeholdery reklam ("dummyAdOne"/"dummyAdTwo") jeśli gdziekolwiek się pojawią
   document.addEventListener('DOMContentLoaded', () => {
@@ -3481,14 +3481,14 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=4012', { updateViaCache: 'none' }).catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=4013', { updateViaCache: 'none' }).catch(() => {});
     });
   }
 </script>
 <!-- BUILD corner -->
 <div aria-hidden="true" id="buildCorner">
 <img alt="" id="buildCornerLogo" src="ui/logo/logo_RNAPP.png"/>
-<div id="buildCornerText">Mariusz Gębka v.4.008</div>
+<div id="buildCornerText">Mariusz Gębka v.4013</div>
 </div>
 
 <style>
@@ -7242,6 +7242,88 @@ html[data-lang=en] #room .roomCompactDetails .label-pl {display:none!important;}
 }
 @media (max-width:480px) and (orientation:portrait) {
   body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactGroup .btnIcon {display:none!important;}
+}
+</style>
+
+<style id="build4013-score-layout">
+/* Results: give the full width to team names and score, only reserve checkbox space in cancel mode. */
+#results #resultsList .matchCard {
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;gap:5px!important;min-width:0!important;
+}
+#results #resultsList.resultsCancelMode .matchCard {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 24px!important;}
+#results #resultsList:not(.resultsCancelMode) .cancelCol {display:none!important;}
+#results #resultsList .matchCard .team {min-width:0!important;gap:4px!important;overflow:visible!important;}
+#results #resultsList .matchCard .teamName {white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;min-width:0!important;line-height:1.15!important;}
+#results #resultsList .matchCard .scoreBox {display:flex!important;justify-content:center!important;gap:4px!important;min-width:0!important;}
+#results #resultsList .matchCard .scoreInput {min-width:0!important;box-sizing:border-box!important;text-align:center!important;}
+#results #resultsList .matchCard .cancelCol {min-width:0!important;justify-content:center!important;}
+#results #resultsList .matchCard .cancelChk {width:19px!important;height:19px!important;margin:0!important;}
+body.results-screen-active #buildCorner {display:none!important;}
+@media (max-width:980px) {
+  body.results-screen-active #app {position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;min-height:0!important;padding:0!important;overflow:hidden!important;}
+  body.results-screen-active #app .frame {width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;max-width:none!important;border-radius:0!important;overflow:hidden!important;}
+  #results.active {width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;padding:4px!important;overflow:hidden!important;align-items:stretch!important;justify-content:flex-start!important;}
+  #results .resultsWrap {width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;margin:0!important;padding:4px!important;display:flex!important;flex-direction:column!important;gap:4px!important;overflow:hidden!important;}
+  #results .resultsTop {display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;margin:0!important;flex:0 0 auto!important;}
+  #results .resultsTop > .row:first-child {display:flex!important;align-items:center!important;justify-content:space-between!important;gap:3px!important;flex-wrap:wrap!important;}
+  #results .resultsTop > .row:first-child .chip {flex:1 1 0!important;min-width:0!important;min-height:0!important;padding:4px!important;font-size:11px!important;line-height:1.1!important;white-space:normal!important;overflow-wrap:anywhere!important;justify-content:center!important;}
+  #results .resultsTop > .row:last-child {width:100%!important;display:flex!important;align-items:center!important;gap:4px!important;}
+  #results .resultsTop > .row:last-child .topActionBtn {flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:32px!important;min-height:32px!important;max-height:32px!important;margin:0!important;padding:2px 3px!important;gap:3px!important;font-size:clamp(10px,2.9vw,13px)!important;line-height:1.05!important;white-space:normal!important;text-align:center!important;}
+  #results .resultsTop > .row:last-child .topActionBtn :is(.label-pl,.label-en) {min-width:0!important;white-space:normal!important;line-height:1.05!important;}
+  #results .resultsTop > .row:last-child .appBtnIcon {width:12px!important;height:12px!important;flex:0 0 12px!important;}
+  #results #resultsList {display:flex!important;flex-direction:column!important;flex:1 1 0!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0!important;padding:3px!important;gap:3px!important;overscroll-behavior:contain;}
+  #results #resultsList .matchCard {flex:0 0 auto!important;min-height:36px!important;border-radius:8px!important;padding:3px 4px!important;}
+  #results #resultsList .matchCard .teamName {font-size:clamp(11px,3.3vw,16px)!important;}
+  #results #resultsList .matchCard .team img {width:16px!important;height:16px!important;flex:0 0 16px!important;object-fit:contain!important;}
+  #results #resultsList .matchCard .scoreInput {width:clamp(26px,7vw,34px)!important;height:28px!important;padding:0!important;font-size:15px!important;border-radius:6px!important;background:#f4f8ff!important;color:#07192e!important;}
+  #results #resultsList .matchCard .cancelledPill {font-size:10px!important;padding:2px 4px!important;white-space:normal!important;}
+  #results #t_results_hint {display:none!important;}
+  /* Keypad lies above the round information, not the result action buttons. */
+  body.results-screen-active.main-keypad-open #results .resultsTop {padding-top:43px!important;}
+}
+@media (max-width:480px) {
+  #results .resultsTop > .row:last-child .appBtnIcon {display:none!important;}
+}
+@media (max-width:980px) and (orientation:portrait) {
+  /* Make ten active fixtures fit before results: hide only placeholders, not actual results. */
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList {
+    grid-template-rows:none!important;grid-auto-rows:minmax(31px,auto)!important;
+    align-content:start!important;gap:2px!important;padding:2px!important;overflow-y:auto!important;overflow-x:hidden!important;
+  }
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList .matchRow {
+    grid-template-columns:14px minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;
+    min-height:31px!important;height:auto!important;gap:0 2px!important;padding:2px 3px!important;border-radius:7px!important;
+  }
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList .matchRow.awaitingResult {grid-template-rows:auto!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList .matchRow.awaitingResult::before {grid-row:1!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList .matchRow.awaitingResult :is(.matchResultCol,.matchDateCol) {display:none!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList .matchPickCol {grid-column:2/4!important;gap:2px!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList .team {min-width:0!important;gap:2px!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList .teamName {
+    font-size:clamp(11px,3.1vw,15px)!important;line-height:1.05!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;text-overflow:clip!important;
+  }
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList .team img {width:16px!important;height:16px!important;flex:0 0 16px!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList .scoreInput {width:clamp(25px,6.6vw,35px)!important;height:25px!important;font-size:15px!important;padding:0!important;border-radius:5px!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList :is(.matchResultCol,.matchDateCol) {height:auto!important;min-height:0!important;line-height:1!important;font-size:10px!important;padding:0 3px!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList .matchJudgeDot {width:9px!important;height:9px!important;min-width:9px!important;min-height:9px!important;flex-basis:9px!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] #matchesList .matchJudgePts {font-size:10px!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] .midHead {gap:3px!important;padding:3px!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactDetails,
+  body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactActions,
+  body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactGroup {gap:3px!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactIdentity > div {min-height:25px!important;padding:2px 4px!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactGroup button {height:27px!important;min-height:27px!important;max-height:27px!important;font-size:clamp(10px,2.9vw,12px)!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] .midHead :is(.roomRoundChip,.roomMatchCountChip,.roomTopBtns,#btnAddQueue) {height:26px!important;max-height:26px!important;min-height:26px!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] #typingCountdownBar {padding:2px 4px!important;gap:3px!important;min-height:25px!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] #typingCountdownBar .settledPointsBox {height:22px!important;min-height:0!important;padding:2px 4px!important;min-width:0!important;font-size:9px!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] #typingCountdownBar .typingCountdownMain {gap:3px!important;font-size:10px!important;}
+  body.room-screen-active #room #roomLayout[data-tab=typing] #typingCountdownValue {font-size:14px!important;}
+  #room .roomTabs > button {min-height:31px!important;padding:3px!important;}
+}
+@media (max-width:980px) and (orientation:portrait) and (max-height:680px) {
+  /* On shorter phones use temporary focus mode while entering scores. The controls reappear on X. */
+  body.main-keypad-open.room-screen-active #room #roomLayout[data-tab=typing] .roomCompactActions {display:none!important;}
 }
 </style>
 

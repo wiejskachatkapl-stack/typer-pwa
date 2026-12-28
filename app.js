@@ -1,5 +1,5 @@
 // BUILD number shown under the logo (cache-bust + version label)
-const BUILD = 4012;
+const BUILD = 4013;
 const SEASON_ROUNDS = 18;
 const KEY_SEEN_EVENT_PREFIX = "typer_seen_event_v1";
 
@@ -236,6 +236,8 @@ function hideCenterLoading(){
 
 
 function showScreen(id){
+  if(document.getElementById('mainMobileScoreKeyboard')) mainHideMobileScoreKeyboard();
+  document.body.classList.toggle('results-screen-active', id === 'results');
   const ids = ["splash","home","continue","rooms","room","worldcup","results","league"];
   ids.forEach(s=>{
     const node = el(s);
@@ -5706,35 +5708,38 @@ function mainEnsureMobileScoreKeyboardStyles(){
     #mainMobileScoreKeyboard{display:none;}
     @media (hover:none) and (pointer:coarse), (max-width:980px){
       #mainMobileScoreKeyboard{
-        position:fixed;left:50%;top:calc(env(safe-area-inset-top, 0px) + 6px);transform:translateX(-50%);
-        z-index:100000;align-items:center;justify-content:center;gap:7px;flex-wrap:nowrap;
-        width:min(760px,94vw);min-height:48px;padding:6px 12px;border-radius:18px;
-        border:2px solid rgba(16,210,95,.82);background:rgba(4,23,55,.94);
+        position:fixed;left:50%;top:calc(env(safe-area-inset-top, 0px) + 3px);transform:translateX(-50%);
+        z-index:100000;align-items:center;gap:3px;
+        grid-template-columns:repeat(12,minmax(0,1fr));
+        box-sizing:border-box;width:min(760px,calc(100vw - 12px));max-width:calc(100vw - 12px);
+        min-height:0;padding:4px;border-radius:12px;
+        border:2px solid rgba(16,210,95,.82);background:#071d3b;
         box-shadow:0 0 18px rgba(16,210,95,.22), inset 0 0 0 1px rgba(255,255,255,.06);
-        backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:auto;
+        pointer-events:auto;
       }
-      #mainMobileScoreKeyboard.show{display:flex !important;}
+      #mainMobileScoreKeyboard.show{display:grid!important;}
       #mainMobileScoreKeyboard .mainMobileKey{
-        min-width:34px;height:34px;padding:0 8px;border-radius:12px;border:1px solid rgba(255,255,255,.18);
-        background:rgba(255,255,255,.10);color:#fff;font-weight:1000;font-size:18px;line-height:1;
-        box-shadow:inset 0 0 0 1px rgba(255,255,255,.05), 0 5px 12px rgba(0,0,0,.24);
+        box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:34px;
+        padding:0;margin:0;border-radius:7px;border:1px solid rgba(255,255,255,.18);
+        background:rgba(255,255,255,.10);color:#fff;font-weight:1000;font-size:clamp(13px,3.8vw,19px);line-height:1;
+        display:flex;align-items:center;justify-content:center;touch-action:manipulation;
+        box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 2px 6px rgba(0,0,0,.24);
       }
-      #mainMobileScoreKeyboard .mainMobileKeyBack{min-width:42px;background:rgba(255,180,35,.20);border-color:rgba(255,205,90,.55);}
-      #mainMobileScoreKeyboard .mainMobileKeyClose{min-width:42px;background:rgba(255,55,80,.22);border-color:rgba(255,95,115,.55);}
+      #mainMobileScoreKeyboard .mainMobileKeyBack{background:rgba(255,180,35,.20);border-color:rgba(255,205,90,.55);}
+      #mainMobileScoreKeyboard .mainMobileKeyClose{background:rgba(255,55,80,.32);border-color:rgba(255,95,115,.8);}
       input.mainMobileNoNativeKeyboard{caret-color:transparent;}
       input.mainScoreActiveInput{
-        border-color:rgba(60,220,120,.92) !important;
-        box-shadow:0 0 0 2px rgba(60,220,120,.18), inset 0 0 0 1px rgba(255,255,255,.08) !important;
-        background-image:linear-gradient(rgba(255,255,255,.96), rgba(255,255,255,.96));
+        border-color:rgba(60,220,120,.92)!important;
+        box-shadow:0 0 0 2px rgba(60,220,120,.18),inset 0 0 0 1px rgba(255,255,255,.08)!important;
+        background-image:linear-gradient(rgba(255,255,255,.96),rgba(255,255,255,.96));
         background-size:2px 62%;background-repeat:no-repeat;background-position:calc(100% - 8px) 50%;
         animation:mainScoreCaretBlink 1s steps(2,start) infinite;
       }
       @keyframes mainScoreCaretBlink{50%{background-size:0 62%;}}
     }
-    @media (hover:none) and (pointer:coarse) and (max-width:620px){
-      #mainMobileScoreKeyboard{gap:5px;padding:5px 7px;width:96vw;}
-      #mainMobileScoreKeyboard .mainMobileKey{min-width:28px;height:30px;font-size:16px;border-radius:10px;padding:0 6px;}
-      #mainMobileScoreKeyboard .mainMobileKeyBack,#mainMobileScoreKeyboard .mainMobileKeyClose{min-width:34px;}
+    @media (max-width:420px){
+      #mainMobileScoreKeyboard{gap:2px;padding:3px;}
+      #mainMobileScoreKeyboard .mainMobileKey{height:31px;font-size:clamp(12px,3.8vw,16px);}
     }
   `;
   document.head.appendChild(st);
@@ -5750,6 +5755,8 @@ function mainEnsureMobileScoreKeyboard(){
   const addKey=(txt,cls,fn)=>{
     const b=document.createElement('button');
     b.type='button'; b.className='mainMobileKey'+(cls?' '+cls:''); b.textContent=txt;
+    if(cls==='mainMobileKeyClose') b.setAttribute('aria-label',getLang()==='en'?'Close keypad':'Zamknij klawiaturę');
+    if(cls==='mainMobileKeyBack') b.setAttribute('aria-label',getLang()==='en'?'Backspace':'Usuń cyfrę');
     const run=(e)=>{
       if(e){e.preventDefault();e.stopPropagation();}
       const now=Date.now();
@@ -5776,12 +5783,13 @@ function mainShowMobileScoreKeyboard(input){
   input.readOnly=true;
   input.dataset.mainFreshFocus='1';
   const pad=mainEnsureMobileScoreKeyboard();
-  if(pad) pad.classList.add('show');
+  if(pad){pad.classList.add('show');document.body.classList.add('main-keypad-open');}
   try{input.focus({preventScroll:true});}catch(e){try{input.focus();}catch(_){}}
 }
 function mainHideMobileScoreKeyboard(){
   const pad=document.getElementById('mainMobileScoreKeyboard');
   if(pad) pad.classList.remove('show');
+  document.body.classList.remove('main-keypad-open');
   if(mainActiveMobileScoreInput) mainActiveMobileScoreInput.classList.remove('mainScoreActiveInput');
   mainActiveMobileScoreInput=null;
 }
@@ -8574,6 +8582,7 @@ function createLogoImg(teamName){
 function renderMatches(){
   const list = el("matchesList");
   if(!list) return;
+  if(mainActiveMobileScoreInput && list.contains(mainActiveMobileScoreInput)) mainHideMobileScoreKeyboard();
   list.innerHTML = "";
 
   recomputeTypingDeadline();
@@ -8658,6 +8667,7 @@ function renderMatches(){
     const row = document.createElement("div");
     row.className = "matchRow";
     row.dataset.matchNumber = String(++matchDisplayNumber);
+    row.classList.toggle("awaitingResult", !m.cancelled && !(Number.isInteger(m.resultH) && Number.isInteger(m.resultA)));
     if(m.cancelled){ row.classList.add("cancelledRow"); }
 
     // ===== KOLUMNA 1: MECZ DO TYPOWANIA =====
@@ -8994,7 +9004,9 @@ function openResultsScreen(){
 function renderResultsList(){
   const list = el("resultsList");
   if(!list) return;
+  if(mainActiveMobileScoreInput && list.contains(mainActiveMobileScoreInput)) mainHideMobileScoreKeyboard();
   list.innerHTML = "";
+  list.classList.toggle("resultsCancelMode", resultsCancelMode);
 
   for(const m of matchesCache){
     const card = document.createElement("div");
@@ -9006,6 +9018,7 @@ function renderResultsList(){
     const lName = document.createElement("div");
     lName.className = "teamName";
     lName.textContent = m.home || "—";
+    lName.title = lName.textContent;
     leftTeam.appendChild(lName);
 
     const rightTeam = document.createElement("div");
@@ -9015,6 +9028,7 @@ function renderResultsList(){
     rName.className = "teamName";
     rName.style.textAlign = "right";
     rName.textContent = m.away || "—";
+    rName.title = rName.textContent;
     rightTeam.appendChild(rName);
     rightTeam.appendChild(createLogoImg(m.away));
 
@@ -9025,6 +9039,7 @@ function renderResultsList(){
     inpH.className = "scoreInput";
     inpH.inputMode = "numeric";
     inpH.placeholder = "0";
+    inpH.setAttribute("aria-label",m.home || (getLang()==="en"?"Home":"Gospodarze"));
     inpH.value = resultsDraft[m.id]?.h ?? "";
     inpH.oninput = () => {
       const v = clampInt(inpH.value, 0, 20);
@@ -9039,6 +9054,7 @@ function renderResultsList(){
     inpA.className = "scoreInput";
     inpA.inputMode = "numeric";
     inpA.placeholder = "0";
+    inpA.setAttribute("aria-label",m.away || (getLang()==="en"?"Away":"Goście"));
     inpA.value = resultsDraft[m.id]?.a ?? "";
     inpA.oninput = () => {
       const v = clampInt(inpA.value, 0, 20);
@@ -10766,7 +10782,7 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ try{ u
 (async()=>{
   try{
     setBg(BG_HOME);
-    setFooter(`Mariusz Gębka v.4.008`);
+    setFooter(`Mariusz Gębka v.${BUILD}`);
     setSplash(`BUILD ${BUILD}\nŁadowanie Firebase…`);
 
     await initFirebase();
@@ -10811,6 +10827,7 @@ function selectRoomTab(tab){
   const layout = document.getElementById('roomLayout');
   if(!layout) return;
   if(!['typing','players'].includes(tab)) tab = 'typing';
+  if(tab !== 'typing' && document.getElementById('mainMobileScoreKeyboard')) mainHideMobileScoreKeyboard();
   layout.dataset.tab = tab;
   layout.querySelectorAll('[data-room-tab]').forEach(btn=>btn.setAttribute('aria-selected', String(btn.dataset.roomTab===tab)));
 }
