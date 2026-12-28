@@ -1,5 +1,5 @@
 // BUILD number shown under the logo (cache-bust + version label)
-const BUILD = 4007;
+const BUILD = 4008;
 const SEASON_ROUNDS = 18;
 const KEY_SEEN_EVENT_PREFIX = "typer_seen_event_v1";
 
@@ -690,6 +690,7 @@ function revealSpecialEventsApp(){
     clearTimeout(specialEventsOpenTimer);
     specialEventsOpenTimer = null;
   }
+  document.getElementById('specialEventsLoading')?.remove();
   overlay.style.visibility = 'visible';
   overlay.style.opacity = '1';
   overlay.style.pointerEvents = 'auto';
@@ -718,14 +719,16 @@ function closeSpecialEventsApp(){
 }
 
 async function openSpecialEventsApp(){
-  if(specialEventsOpening) return;
+  if(specialEventsOpening || specialEventsHostOverlay) return;
   if(!currentRoomCode || !currentRoom){
     showToast(getLang()==='en' ? 'Join a room first.' : 'Najpierw dołącz do pokoju.');
     return;
   }
 
-  const anyActive = await refreshMainSpecialEventsButton(true);
+  specialEventsOpening = true;
+  const anyActive = isAdmin() || await Promise.race([refreshMainSpecialEventsButton(false), new Promise(resolve=>setTimeout(()=>resolve(specialEventsStatusCache.anyActive === true), 4000))]);
   if(!anyActive && !isAdmin()){
+    specialEventsOpening = false;
     showToast(getLang()==='en' ? 'All Events are inactive.' : 'Wszystkie Eventy są nieaktywne.');
     return;
   }
@@ -738,7 +741,7 @@ async function openSpecialEventsApp(){
   Object.assign(overlay.style, {
     position:'fixed', inset:'0', zIndex:'2147483000',
     background:'#020916', display:'block',
-    visibility:'hidden', opacity:'0', pointerEvents:'none',
+    visibility:'visible', opacity:'1', pointerEvents:'auto',
     transition:'opacity .12s ease'
   });
 
@@ -756,9 +759,15 @@ async function openSpecialEventsApp(){
   const url = new URL('./specjalne-eventy/index.html', document.baseURI);
   url.searchParams.set('embedded', '1');
   url.searchParams.set('room', currentRoomCode);
-  url.searchParams.set('v', '1019');
+  url.searchParams.set('v', '1020');
   frame.src = url.href;
 
+  const loading = document.createElement('div');
+  loading.id = 'specialEventsLoading';
+  Object.assign(loading.style,{position:'absolute',inset:'0',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'18px',color:'#fff',fontSize:'18px'});
+  const label = document.createElement('div'); label.textContent = getLang()==='en' ? 'Loading Events…' : 'Ładowanie Eventów…';
+  const cancel = document.createElement('button'); cancel.className='btn'; cancel.textContent=getLang()==='en'?'Back':'Wróć do Typera'; cancel.onclick=closeSpecialEventsApp;
+  loading.append(label,cancel); overlay.appendChild(loading);
   overlay.appendChild(frame);
   document.body.appendChild(overlay);
   specialEventsHostOverlay = overlay;
@@ -774,7 +783,7 @@ async function openSpecialEventsApp(){
 window.addEventListener('message', (event)=>{
   if(event.origin !== window.location.origin) return;
   const frame = document.getElementById('specialEventsHostFrame');
-  if(frame?.contentWindow && event.source !== frame.contentWindow) return;
+  if(!frame?.contentWindow || event.source !== frame.contentWindow) return;
   const type = event.data?.type;
   if(type === 'TYPER_SPECIAL_EVENTS_CONTEXT_REQUEST'){
     sendSpecialEventsContext(event.source);
@@ -2526,7 +2535,7 @@ function __buildCountryOptionsHtml(lang){
 }
 
 
-/* v4007: Avatar picker (auto-detect ui/avatars/avatar_1..avatar_60) */
+/* v4008: Avatar picker (auto-detect ui/avatars/avatar_1..avatar_60) */
 let __avatarPickerStylesAdded = false;
 
 function __injectAvatarPickerStyles(){
@@ -4099,7 +4108,7 @@ async function buildSeasonPodiumCanvas(ev){
   ctx.fillStyle="rgba(255,255,255,.68)";
   ctx.font="500 20px Arial, sans-serif";
   const room=String(ev?.roomName||currentRoom?.name||"").trim();
-  ctx.fillText(room ? `${room}  •  TYPER v.4.007` : "TYPER v.4.007",800,850);
+  ctx.fillText(room ? `${room}  •  TYPER v.4.008` : "TYPER v.4.008",800,850);
   return canvas;
 }
 
@@ -10757,7 +10766,7 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ try{ u
 (async()=>{
   try{
     setBg(BG_HOME);
-    setFooter(`Mariusz Gębka v.4.007`);
+    setFooter(`Mariusz Gębka v.4.008`);
     setSplash(`BUILD ${BUILD}\nŁadowanie Firebase…`);
 
     await initFirebase();

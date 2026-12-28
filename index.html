@@ -6,7 +6,7 @@
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <meta content="#08122a" name="theme-color"/>
     <title>Typer (BUILD 4002)</title>
-<link href="manifest.json?v=4007" rel="manifest"/>
+<link href="manifest.json?v=4008" rel="manifest"/>
 <link href="favicon-32x32.png?v=4002" rel="icon" sizes="32x32" type="image/png"/>
 <link href="favicon-16x16.png?v=4002" rel="icon" sizes="16x16" type="image/png"/>
 <link href="apple-touch-icon.png?v=4002" rel="apple-touch-icon" sizes="180x180"/>
@@ -15,7 +15,7 @@
 <meta content="TYPER" name="apple-mobile-web-app-title"/>
 <script id="typerCacheBoot">
 (() => {
-  const BUILD = "4007";
+  const BUILD = "4008";
   const URL_BUILD = new URL(location.href).searchParams.get("v");
   // Każda wersja uruchamia się z własnym adresem. Stary service worker nie może
   // zwrócić poprzedniego index.html pod tym samym URL-em.
@@ -3468,7 +3468,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
       showErr("unhandledrejection", String(e?.reason?.message || e?.reason || e));
     });
   </script>
-<script src="./app.js?v=4007" type="module"></script>
+<script src="./app.js?v=4008" type="module"></script>
 <script>
   // BUILD 7024: usuń placeholdery reklam ("dummyAdOne"/"dummyAdTwo") jeśli gdziekolwiek się pojawią
   document.addEventListener('DOMContentLoaded', () => {
@@ -3495,7 +3495,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
 <!-- BUILD corner -->
 <div aria-hidden="true" id="buildCorner">
 <img alt="" id="buildCornerLogo" src="ui/logo/logo_RNAPP.png"/>
-<div id="buildCornerText">Mariusz Gębka v.4.007</div>
+<div id="buildCornerText">Mariusz Gębka v.4.008</div>
 </div>
 
 <style>
@@ -7095,7 +7095,7 @@ body.room-screen-active #room #roomLayout[data-tab] .roomRankTab button{min-heig
 </style>
 
 
-<style id="build4007-responsive">
+<style id="build4008-responsive">
 #room .tabStats{display:none}
 body.room-screen-active #room #roomLayout[data-tab=more] > .leftBar{justify-content:flex-start!important;align-content:start!important;gap:6px!important}
 body.room-screen-active #room #roomLayout[data-tab] .roomQuickMenu,body.room-screen-active #room #roomLayout[data-tab] .rightBottomStack,body.room-screen-active #room #roomLayout[data-tab] .rightBottomMessages{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:6px!important;min-height:0!important;height:auto!important;max-height:none!important;margin:0!important;padding:5px!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-start!important}
