@@ -6,7 +6,7 @@
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <meta content="#08122a" name="theme-color"/>
     <title>Typer (BUILD 4002)</title>
-<link href="manifest.json?v=4002" rel="manifest"/>
+<link href="manifest.json?v=4007" rel="manifest"/>
 <link href="favicon-32x32.png?v=4002" rel="icon" sizes="32x32" type="image/png"/>
 <link href="favicon-16x16.png?v=4002" rel="icon" sizes="16x16" type="image/png"/>
 <link href="apple-touch-icon.png?v=4002" rel="apple-touch-icon" sizes="180x180"/>
@@ -15,7 +15,7 @@
 <meta content="TYPER" name="apple-mobile-web-app-title"/>
 <script id="typerCacheBoot">
 (() => {
-  const BUILD = "4006";
+  const BUILD = "4007";
   const URL_BUILD = new URL(location.href).searchParams.get("v");
   // Każda wersja uruchamia się z własnym adresem. Stary service worker nie może
   // zwrócić poprzedniego index.html pod tym samym URL-em.
@@ -3055,6 +3055,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
 <div id="roomLayout" data-tab="typing">
 <nav class="roomTabs" aria-label="Typer">
   <div class="tabIdentity"><img id="tabProfileAvatar" alt="" hidden><span id="tabProfileFallback">🙂</span><strong id="tabProfileNick">—</strong></div>
+  <div class="tabStats"><span><span class="label-pl">Miejsce</span><span class="label-en">Place</span> <b id="tabPlace">—</b></span><span><span class="label-pl">Punkty</span><span class="label-en">Points</span> <b id="tabPoints">—</b></span></div>
   <button type="button" data-room-tab="typing" aria-selected="true"><span class="label-pl">⚽ Typowanie</span><span class="label-en">⚽ Picks</span></button>
   <button type="button" data-room-tab="players" aria-selected="false"><span class="label-pl">♟ Gracze</span><span class="label-en">♟ Players</span></button>
   <button type="button" data-room-tab="rankings" aria-selected="false"><span class="label-pl">🏆 Rankingi</span><span class="label-en">🏆 Rankings</span></button>
@@ -3467,7 +3468,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
       showErr("unhandledrejection", String(e?.reason?.message || e?.reason || e));
     });
   </script>
-<script src="./app.js?v=4006" type="module"></script>
+<script src="./app.js?v=4007" type="module"></script>
 <script>
   // BUILD 7024: usuń placeholdery reklam ("dummyAdOne"/"dummyAdTwo") jeśli gdziekolwiek się pojawią
   document.addEventListener('DOMContentLoaded', () => {
@@ -3494,7 +3495,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
 <!-- BUILD corner -->
 <div aria-hidden="true" id="buildCorner">
 <img alt="" id="buildCornerLogo" src="ui/logo/logo_RNAPP.png"/>
-<div id="buildCornerText">Mariusz Gębka v.4.005</div>
+<div id="buildCornerText">Mariusz Gębka v.4.007</div>
 </div>
 
 <style>
@@ -7091,6 +7092,59 @@ body.room-screen-active #room #roomLayout[data-tab] .rightBar > .spacer{display:
 body.room-screen-active #room #roomLayout[data-tab] .leftBar > *{flex-shrink:0 !important;height:auto !important;max-height:none !important;}
 body.room-screen-active #room #roomLayout[data-tab] .roomRankTab button{min-height:48px !important;}
 @media (max-width:600px) and (orientation:portrait){body:not(.forceLandscapeUI).room-screen-active #room #roomLayout[data-tab] #matchesList{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:none !important;grid-auto-flow:row !important;grid-auto-rows:minmax(44px,auto) !important;}}
+</style>
+
+
+<style id="build4007-responsive">
+#room .tabStats{display:none}
+body.room-screen-active #room #roomLayout[data-tab=more] > .leftBar{justify-content:flex-start!important;align-content:start!important;gap:6px!important}
+body.room-screen-active #room #roomLayout[data-tab] .roomQuickMenu,body.room-screen-active #room #roomLayout[data-tab] .rightBottomStack,body.room-screen-active #room #roomLayout[data-tab] .rightBottomMessages{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:6px!important;min-height:0!important;height:auto!important;max-height:none!important;margin:0!important;padding:5px!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-start!important}
+body.room-screen-active #room #roomLayout[data-tab] .roomQuickMenu button,body.room-screen-active #room #roomLayout[data-tab] .rightBottomMessages button{flex:1 1 130px!important;min-height:40px!important;height:auto!important;width:auto!important;max-width:none!important;margin:0!important}
+#league .leagueWrap .leagueTop{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;margin:0 0 6px!important;padding:4px!important;min-height:0!important;height:auto!important}
+#league .leagueWrap .leagueTopLeft{flex:1 1 220px!important;gap:5px!important;min-width:0!important}
+#league .leagueWrap .leagueTop > .row{width:auto!important;flex:0 0 auto!important;margin:0!important}
+#league .leagueWrap .leagueTop .chip{font-size:13px!important;padding:5px 8px!important;min-height:0!important}
+#league .leagueWrap .leagueTop .topActionBtn{min-height:36px!important;height:auto!important;width:auto!important;padding:6px 12px!important;margin:0!important}
+#league .leagueWrap{gap:6px!important;justify-content:flex-start!important;overflow:auto!important}
+@media (orientation:portrait) and (max-width:980px){
+body.room-screen-active #app{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;min-height:0!important;padding:0!important;overflow:hidden!important}
+body.room-screen-active .frame,body.room-screen-active #room.active{width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;border-radius:0!important;overflow:hidden!important}
+body.room-screen-active #room #roomLayout[data-tab]{height:100%!important;min-height:0!important;grid-template-rows:auto minmax(0,1fr)!important;padding:4px!important}
+#room .roomTabs{display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;padding:3px 0!important}
+#room .roomTabs .tabIdentity{grid-column:1/5;max-width:none;font-size:15px;min-height:38px}
+#room .roomTabs .tabIdentity img{width:38px;height:38px}
+#room .tabStats{grid-column:5/-1;display:flex;gap:4px;font-size:11px}
+#room .tabStats>span{flex:1;text-align:center;border:1px solid #326498;border-radius:8px;padding:4px;background:#102b4b}
+#room .tabStats b{display:block;color:#ffdf46;font-size:16px}
+#room .roomTabs button{grid-column:span 2;font-size:clamp(9px,2.7vw,15px)!important;white-space:normal!important;min-height:40px;padding:4px 1px!important}
+body.room-screen-active #room #roomLayout[data-tab=typing] > .mid{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;gap:4px!important}
+body.room-screen-active #room #roomLayout[data-tab] .midHead{grid-row:1!important}
+body.room-screen-active #room #roomLayout[data-tab] .midHead .row{gap:4px!important;flex-wrap:wrap!important;justify-content:space-between!important}
+body.room-screen-active #room #roomLayout[data-tab] .midHead .title{font-size:14px!important}
+body.room-screen-active #room #roomLayout[data-tab] .midHead .chip{font-size:11px!important;padding:4px!important}
+body.room-screen-active #room #roomLayout[data-tab] .midHead .spacer{display:none!important}
+body.room-screen-active #room #roomLayout[data-tab] .typingCountdownBar{grid-row:2!important;grid-column:1!important;gap:4px!important;min-height:28px!important}
+body.room-screen-active #room #roomLayout[data-tab] .typingCountdownMain{font-size:11px!important;gap:4px!important;flex-wrap:wrap!important}
+body.room-screen-active #room #roomLayout[data-tab] #typingCountdownValue{color:#ffdf46!important;font-size:14px!important}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList{grid-row:3!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-flow:row!important;grid-auto-rows:minmax(48px,auto)!important;align-content:start!important;overflow-y:auto!important;overflow-x:hidden!important;height:100%!important;min-height:0!important;padding:2px!important;gap:4px!important}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList .matchRow{grid-template-columns:18px minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;gap:1px 3px!important;padding:3px!important;min-height:48px!important;align-items:center!important}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList .matchRow::before{content:attr(data-match-number);grid-column:1;grid-row:1/3;font-size:11px;font-weight:800;text-align:center;color:#a8d7ff}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList .matchPickCol{grid-column:2/4!important;grid-row:1!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;gap:3px!important}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList .teamName{font-size:clamp(11px,3.2vw,17px)!important;line-height:1.12!important;overflow:visible!important;text-overflow:clip!important}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList .team img{width:clamp(20px,5.5vw,32px)!important;height:clamp(20px,5.5vw,32px)!important}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList .scoreInput{width:clamp(27px,7vw,42px)!important;height:32px!important;font-size:16px!important;border-radius:6px!important}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList .matchResultCol{grid-column:2!important;grid-row:2!important;justify-self:center!important;min-height:0!important;height:auto!important;font-size:10px!important}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList .matchDateCol{grid-column:3!important;grid-row:2!important;min-height:0!important;height:auto!important;font-size:10px!important}
+body.room-screen-active #room #roomLayout[data-tab] .matchActionsPanel{grid-column:1!important;grid-row:4!important;display:flex!important;flex-wrap:wrap!important;gap:4px!important;padding:3px!important}
+body.room-screen-active #room #roomLayout[data-tab] .matchActionsPanel button{flex:1 1 110px!important;min-height:42px!important;height:auto!important;font-size:13px!important}
+body.room-screen-active #room #roomLayout[data-tab=players] > .rightBar{display:flex!important;flex-direction:column!important;gap:6px!important;overflow:auto!important}
+body.room-screen-active #room #roomLayout[data-tab] .playersList,body.room-screen-active #room #roomLayout[data-tab] .rightBar > .liveRoundTop3,body.room-screen-active #room #roomLayout[data-tab] .rightBar > .seasonTop3Desktop{flex:0 0 auto!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important}
+body.room-screen-active #buildCorner{display:none!important}
+#league.active,#results.active{height:auto!important;min-height:90dvh!important;overflow:visible!important;padding:4px!important}
+#league .leagueWrap,#results .resultsWrap{height:auto!important;max-height:none!important;min-height:0!important;padding:6px!important}
+#league #leagueTable th,#league #leagueTable td{font-size:12px!important;padding:6px 4px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#league #leagueTable th{width:auto!important}
+}
 </style>
 
 </body>

@@ -1,5 +1,5 @@
 // BUILD number shown under the logo (cache-bust + version label)
-const BUILD = 4006;
+const BUILD = 4007;
 const SEASON_ROUNDS = 18;
 const KEY_SEEN_EVENT_PREFIX = "typer_seen_event_v1";
 
@@ -3652,7 +3652,7 @@ function leagueDocRef(code, uid){
 
 function getSeasonRoundLabel(roundNo=currentRoundNo, seasonNo=currentSeasonNo){
   const seasonTxt = (getLang()==="en") ? `Season ${seasonNo}` : `Sezon ${seasonNo}`;
-  return `${roundNo} • ${seasonTxt}`;
+  return `${roundNo}/${SEASON_ROUNDS} • ${seasonTxt}`;
 }
 function refreshRoomSeasonLabels(){
   if(el("roundLabel")) el("roundLabel").textContent = getSeasonRoundLabel();
@@ -4099,7 +4099,7 @@ async function buildSeasonPodiumCanvas(ev){
   ctx.fillStyle="rgba(255,255,255,.68)";
   ctx.font="500 20px Arial, sans-serif";
   const room=String(ev?.roomName||currentRoom?.name||"").trim();
-  ctx.fillText(room ? `${room}  •  TYPER v.4.005` : "TYPER v.4.005",800,850);
+  ctx.fillText(room ? `${room}  •  TYPER v.4.007` : "TYPER v.4.007",800,850);
   return canvas;
 }
 
@@ -4625,6 +4625,10 @@ function updateRoomProfileLeagueMini(){
   const pointsEl = el("roomProfilePoints");
   const placeEl = el("roomProfilePlace");
   if(!pointsEl && !placeEl) return;
+  const syncTabStats = ()=>{
+    if(el("tabPoints")) el("tabPoints").textContent = pointsEl?.textContent || "—";
+    if(el("tabPlace")) el("tabPlace").textContent = placeEl?.textContent || "—";
+  };
 
   const rows = _roomProfileRankRows();
   const profile = getProfile() || {};
@@ -4635,6 +4639,7 @@ function updateRoomProfileLeagueMini(){
   if(!myRow){
     if(pointsEl) pointsEl.textContent = rows.length ? '0' : '—';
     if(placeEl) placeEl.textContent = '—';
+    syncTabStats();
     return;
   }
 
@@ -4654,6 +4659,7 @@ function updateRoomProfileLeagueMini(){
 
   if(pointsEl) pointsEl.textContent = String(Number(myRow.points || 0));
   if(placeEl) placeEl.textContent = myPlace;
+  syncTabStats();
 }
 
 async function loadRoomPlacementCounts(roomCode, seasonNo=currentSeasonNo){
@@ -10732,35 +10738,15 @@ function initRoomFocusToggle(){
 }
 
 // ===== ORIENTATION (phones: landscape-first) =====
-function shouldLockLandscape(){
-  const active = document.querySelector('.screen.active')?.id || '';
-  const lockScreens = new Set(["room","results","league","worldcup"]);
-  const isMobile = window.matchMedia && window.matchMedia("(max-width: 980px)").matches;
-  return isMobile && lockScreens.has(active);
-}
-
+function shouldLockLandscape(){ return false; }
 async function applyOrientationPreference(){
-  try{
-    const shouldLock = shouldLockLandscape();
-    if(screen.orientation && screen.orientation.lock){
-      if(shouldLock) await screen.orientation.lock('landscape');
-      else if(screen.orientation.unlock) screen.orientation.unlock();
-    }
-  }catch(e){}
+  try{ screen.orientation?.unlock?.(); }catch(e){}
 }
-
 function updateLandscapeLock(){
   const overlay = el("rotateOverlay");
   if(overlay) overlay.style.display = "none";
-  document.body.classList.remove("lockedPortrait");
-  const active = document.querySelector('.screen.active')?.id || '';
-  const lockScreens = new Set(["room","results","league","worldcup"]);
-  const isMobile = window.matchMedia && window.matchMedia("(max-width: 980px)").matches;
-  const isPortrait = window.matchMedia && window.matchMedia("(orientation: portrait)").matches;
-  const shouldForce = !!(isMobile && isPortrait && lockScreens.has(active));
-  document.body.classList.toggle("forceLandscapeUI", shouldForce);
-  try{ if(shouldForce && document.documentElement.requestFullscreen && !document.fullscreenElement){ document.documentElement.requestFullscreen().catch(()=>{}); } }catch(e){}
-  try{ applyOrientationPreference(); }catch(e){}
+  document.body.classList.remove("lockedPortrait", "forceLandscapeUI");
+  applyOrientationPreference();
 }
 
 window.addEventListener("resize", ()=>{ try{ updateLandscapeLock(); syncRoomColumnsToLeftHeight(); alignRoomFocusToggleToPlace(); }catch(e){} }, {passive:true});
@@ -10771,7 +10757,7 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ try{ u
 (async()=>{
   try{
     setBg(BG_HOME);
-    setFooter(`Mariusz Gębka v.4.005`);
+    setFooter(`Mariusz Gębka v.4.007`);
     setSplash(`BUILD ${BUILD}\nŁadowanie Firebase…`);
 
     await initFirebase();
