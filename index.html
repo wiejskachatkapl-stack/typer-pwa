@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <meta content="#08122a" name="theme-color"/>
-    <title>Typer (BUILD 4002)</title>
-<link href="manifest.json?v=4010" rel="manifest"/>
+    <title>Typer (BUILD 4011)</title>
+<link href="manifest.json?v=4011" rel="manifest"/>
 <link href="favicon-32x32.png?v=4002" rel="icon" sizes="32x32" type="image/png"/>
 <link href="favicon-16x16.png?v=4002" rel="icon" sizes="16x16" type="image/png"/>
 <link href="apple-touch-icon.png?v=4002" rel="apple-touch-icon" sizes="180x180"/>
@@ -15,7 +15,7 @@
 <meta content="TYPER" name="apple-mobile-web-app-title"/>
 <script id="typerCacheBoot">
 (() => {
-  const BUILD = "4010";
+  const BUILD = "4011";
   const URL_BUILD = new URL(location.href).searchParams.get("v");
   // Każda wersja uruchamia się z własnym adresem. Stary service worker nie może
   // zwrócić poprzedniego index.html pod tym samym URL-em.
@@ -3126,7 +3126,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
 <button id="btnRoomFocusToggle" class="roomFocusToggle" type="button" aria-label="Ukryj panele" title="Ukryj panele"><span class="roomFocusToggleIcon" aria-hidden="true">«</span></button>
 <div class="panel midHead">
 <div class="row">
-<div>
+<div class="roomMatchesHeading">
 <div class="title" id="t_matches">Spotkania</div>
 </div>
 <!-- ADMIN: przeniesione z lewego panelu (Akcje) na górę, obok nagłówka Spotkań -->
@@ -3134,7 +3134,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
 <button class="imgBtn sysBtn actionSmall modernRoomBtn success" id="btnAddQueue" style="display:none" type="button"><span class="btnIcon ico-add" aria-hidden="true"></span><span class="label-pl">Dodaj kolejkę</span><span class="label-en">Add round</span></button>
 </div>
 <div class="spacer"></div>
-<div class="chip"><span id="t_round">KOLEJKA</span><span class="chipSep" id="sep_round">: </span><span id="roundLabel">—</span></div>
+<div class="chip roomRoundChip"><span id="t_round">KOLEJKA</span><span class="chipSep" id="sep_round">: </span><span id="roundLabel">—</span></div>
 <div class="seasonTop3 seasonTop3Mobile" id="seasonTop3Mobile">
   <div class="seasonTop3MobileHead">
     <span id="seasonTop3MobileTitle">SEZON • TOP 3</span>
@@ -3149,7 +3149,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
   </div>
   <div class="liveRoundTop3MobileList" id="liveRoundTop3MobileList"></div>
 </div>
-<div class="chip"><span id="t_games">Mecze</span>: <span id="matchesCount">0</span></div>
+<div class="chip roomMatchCountChip"><span id="t_games">Mecze</span>: <span id="matchesCount">0</span></div>
 </div>
 </div>
 <div class="panel matchesWrap" id="matchesList"></div>
@@ -3468,7 +3468,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
       showErr("unhandledrejection", String(e?.reason?.message || e?.reason || e));
     });
   </script>
-<script src="./app.js?v=4010" type="module"></script>
+<script src="./app.js?v=4011" type="module"></script>
 <script>
   // BUILD 7024: usuń placeholdery reklam ("dummyAdOne"/"dummyAdTwo") jeśli gdziekolwiek się pojawią
   document.addEventListener('DOMContentLoaded', () => {
@@ -3488,7 +3488,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=4002', { updateViaCache: 'none' }).catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=4011', { updateViaCache: 'none' }).catch(() => {});
     });
   }
 </script>
@@ -7158,5 +7158,59 @@ body.room-screen-active #room #roomLayout[data-tab] #matchActionsPanel .btnIcon{
 body.room-screen-active #room #roomLayout[data-tab] #matchActionsPanel > button:disabled{opacity:1!important;filter:none!important;background:#303c4e!important;color:#9aa7b8!important;border-color:#485568!important;box-shadow:none!important;text-shadow:none!important;cursor:default!important;}
 body.room-screen-active #room #roomLayout[data-tab] #matchActionsPanel > button:disabled .btnIcon{opacity:.55!important;}
 </style>
+
+<style id="build4011-compact-round-header">
+/* One compact row: season/round on the left, add-round action on the right. */
+body.room-screen-active #room #roomLayout[data-tab=typing] .midHead {padding:4px 6px!important;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .midHead > .row {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-areas:"round add"!important;
+  grid-template-rows:auto!important;
+  grid-auto-rows:auto!important;
+  align-items:stretch!important;
+  gap:4px!important;
+  min-height:0!important;
+  height:auto!important;
+}
+body.room-screen-active #room #roomLayout[data-tab=typing] .midHead .roomMatchesHeading,
+body.room-screen-active #room #roomLayout[data-tab=typing] .midHead > .row > .spacer {display:none!important;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .midHead .roomRoundChip {grid-area:round!important;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .midHead .roomMatchCountChip {grid-area:add!important;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .midHead :is(.roomRoundChip,.roomMatchCountChip) {
+  display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:30px!important;min-height:30px!important;max-height:30px!important;
+  padding:2px 6px!important;margin:0!important;border-radius:8px!important;
+  font-size:clamp(10px,2.9vw,14px)!important;line-height:1!important;white-space:nowrap!important;
+}
+body.room-screen-active #room #roomLayout[data-tab=typing] .midHead .roomRoundChip #roundLabel {font-size:clamp(10px,2.9vw,14px)!important;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .midHead .roomTopBtns {
+  grid-area:add!important;justify-self:stretch!important;align-self:stretch!important;
+  display:flex!important;justify-content:stretch!important;width:100%!important;min-width:0!important;
+  height:30px!important;min-height:0!important;max-height:30px!important;margin:0!important;padding:0!important;
+}
+body.room-screen-active #room #roomLayout[data-tab=typing] .midHead #btnAddQueue {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:1 1 0!important;flex-direction:row!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:30px!important;min-height:30px!important;max-height:30px!important;
+  padding:2px 5px!important;margin:0!important;gap:4px!important;border-radius:8px!important;
+  font-size:clamp(10px,2.9vw,14px)!important;line-height:1!important;white-space:nowrap!important;
+}
+body.room-screen-active #room #roomLayout[data-tab=typing] .midHead #btnAddQueue .btnIcon {
+  width:13px!important;height:13px!important;flex:0 0 13px!important;margin:0!important;
+}
+body.room-screen-active #room #roomLayout[data-tab=typing] .midHead #btnAddQueue:disabled {
+  opacity:1!important;filter:none!important;background:#303c4e!important;color:#9aa7b8!important;
+  border-color:#485568!important;box-shadow:none!important;text-shadow:none!important;cursor:default!important;
+}
+/* Old mobile styles forced display:inline-flex, even for non-admins.
+   Honor the existing JS visibility and keep the count for ordinary players. */
+body.room-screen-active #room #roomLayout[data-tab=typing] .midHead #btnAddQueue:is([style*="display:none"],[style*="display: none"],[hidden]),
+body.room-screen-active #room #roomLayout[data-tab=typing] .midHead .roomTopBtns:has(#btnAddQueue:is([style*="display:none"],[style*="display: none"],[hidden])) {display:none!important;}
+body.room-screen-active #room #roomLayout[data-tab=typing] .midHead > .row:has(#btnAddQueue:not([style*="display:none"]):not([style*="display: none"]):not([hidden])) > .roomMatchCountChip {display:none!important;}
+</style>
+
 </body>
 </html>
