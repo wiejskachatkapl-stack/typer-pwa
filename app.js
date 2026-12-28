@@ -1,5 +1,5 @@
 // BUILD number shown under the logo (cache-bust + version label)
-const BUILD = 4013;
+const BUILD = 4014;
 const SEASON_ROUNDS = 18;
 const KEY_SEEN_EVENT_PREFIX = "typer_seen_event_v1";
 
@@ -335,7 +335,7 @@ const I18N = {
 
     players: "Gracze",
     playersSub: "",
-    leagueBtn: "Tabela ligi typerów",
+    leagueBtn: "Ranking",
 
     results: "Wyniki",
     hintResults: "Podpowiedź: wpisz wszystkie wyniki i kliknij „Zapisz wyniki”.",
@@ -412,7 +412,7 @@ const I18N = {
 
     players: "Players",
     playersSub: "",
-    leagueBtn: "League table",
+    leagueBtn: "Ranking",
 
     results: "Results",
     hintResults: "Tip: fill all results and click “Save results”.",
@@ -988,7 +988,7 @@ function applyLangToUI(){
   if(el("t_results_hint")) el("t_results_hint").textContent = t("hintResults");
 
   // League
-  if(el("t_league")) el("t_league").textContent = t("league");
+  updateLeagueRankingNavigation();
   if(el("t_room3")) el("t_room3").textContent = t("room");
   if(el("t_nick3")) el("t_nick3").textContent = t("nick");
   if(el("t_after_round")) el("t_after_round").textContent = t("afterRound");
@@ -7312,17 +7312,32 @@ function bindUI(){
     await openLeagueTable(currentRoomCode);
   };
 
-  // All‑time ranking from room (btn_all_ranking.png)
+  // v4014: default to the season table; open all-time ranking from within Ranking.
   const __btnAllRanking = el("btnAllRankingFromRoom");
   if(__btnAllRanking){
     __btnAllRanking.onclick = async ()=>{
-      if(!currentRoomCode) return;
-      await openAllTimeRanking(currentRoomCode);
+      const code = leagueState.roomCode || currentRoomCode;
+      if(!code || __btnAllRanking.disabled) return;
+      __btnAllRanking.disabled = true;
+      try{
+        if(leagueState.rankingScope === "ALL_TIME") await openLeagueTable(code, {silent:true});
+        else await openAllTimeRanking(code);
+      }finally{__btnAllRanking.disabled = false;}
     };
   }
 
-  // League
-  el("btnLeagueBack").onclick = ()=>{ if(currentRoomCode) showScreen("room"); else showScreen("home"); };
+  // Back from all-time standings returns to the season table, then back to the room/home.
+  el("btnLeagueBack").onclick = async ()=>{
+    if(leagueState.rankingScope === "ALL_TIME" && leagueState.roomCode){
+      if(__btnAllRanking?.disabled) return;
+      if(__btnAllRanking) __btnAllRanking.disabled = true;
+      try{await openLeagueTable(leagueState.roomCode, {silent:true});}
+      finally{if(__btnAllRanking) __btnAllRanking.disabled = false;}
+      return;
+    }
+    if(__btnAllRanking?.disabled) return;
+    if(currentRoomCode) showScreen("room"); else showScreen("home");
+  };
   // btnLeagueRefresh removed (BUILD 6014)
 
 
@@ -8242,6 +8257,7 @@ async function openRoom(code, opts={}){
   updateRoomProfileLeagueMini();
 
   el("roomName").textContent = currentRoom.name || "—";
+  el("roomName").title = currentRoom.name || "—";
   el("roomAdmin").textContent = currentRoom.adminNick || "—";
   el("roomCode").textContent = code;
 
@@ -8264,6 +8280,7 @@ async function openRoom(code, opts={}){
     recomputeTypingDeadline();
     updateTypingDeadlineUI();
     el("roomName").textContent = currentRoom.name || "—";
+    el("roomName").title = currentRoom.name || "—";
     el("roomAdmin").textContent = currentRoom.adminNick || "—";
     const prevSeasonNo = currentSeasonNo;
     currentRoundNo = currentRoom?.currentRoundNo || 1;
@@ -10159,6 +10176,25 @@ async function setLeagueTableForRound(roundKey){
   renderLeagueTable();
 }
 
+function updateLeagueRankingNavigation(){
+  const allTime = leagueState.rankingScope === "ALL_TIME";
+  const en = getLang() === "en";
+  const season = Number(leagueState.currentSeasonNo || 1);
+  const title = el("t_league");
+  if(title) title.textContent = allTime
+    ? (en ? "All-time ranking" : "Ranking wszechczasów")
+    : (en ? `Season ${season} ranking` : `Ranking • Sezon ${season}`);
+  const button = el("btnAllRankingFromRoom");
+  if(button){
+    const plLabel = allTime ? "Ranking sezonu" : "Ranking wszechczasów";
+    const enLabel = allTime ? "Season ranking" : "All-time ranking";
+    const pl = button.querySelector(".label-pl"), enNode = button.querySelector(".label-en");
+    if(pl) pl.textContent = plLabel;
+    if(enNode) enNode.textContent = enLabel;
+    setBtnLabelSafe("btnAllRankingFromRoom", en ? enLabel : plLabel);
+  }
+}
+
 async function openLeagueTable(roomCode, opts={}) {
   const { silent=false, allTime=false } = opts;
   roomCode = (roomCode||"").trim().toUpperCase();
@@ -10184,12 +10220,7 @@ async function openLeagueTable(roomCode, opts={}) {
     if(leagueWrap) leagueWrap.classList.toggle("allTimeMode", allTime);
 
     el("leagueRoomName").textContent = leagueState.roomName;
-    const leagueHeader = el("t_league");
-    if(leagueHeader){
-      leagueHeader.textContent = allTime
-        ? ((getLang()==="en") ? "All‑time ranking" : "Ranking wszechczasów")
-        : ((getLang()==="en") ? "League table" : "Tabela ligi");
-    }
+    updateLeagueRankingNavigation();
 
     await loadLeagueFinishedRounds(roomCode, allTime ? null : currentSeasonNo);
     leagueState.afterRound = allTime
@@ -10315,7 +10346,7 @@ async function openLeagueTable(roomCode, opts={}) {
     leagueState._displayRows = null;
     renderLeagueTable();
     showScreen("league");
-    if(!silent) showToast(getLang()==="en" ? "League table" : "Tabela ligi");
+    if(!silent) showToast(getLang()==="en" ? "Season ranking" : "Ranking sezonu");
   }catch(e){
     console.error(e);
     showToast(getLang()==="en" ? "Cannot open league table" : "Nie udało się otworzyć tabeli");
