@@ -1,5 +1,5 @@
 // BUILD number shown under the logo (cache-bust + version label)
-const BUILD = 4009;
+const BUILD = 4010;
 const SEASON_ROUNDS = 18;
 const KEY_SEEN_EVENT_PREFIX = "typer_seen_event_v1";
 
@@ -2535,7 +2535,7 @@ function __buildCountryOptionsHtml(lang){
 }
 
 
-/* v4009: Avatar picker (auto-detect ui/avatars/avatar_1..avatar_60) */
+/* v4010: Avatar picker (auto-detect ui/avatars/avatar_1..avatar_60) */
 let __avatarPickerStylesAdded = false;
 
 function __injectAvatarPickerStyles(){
@@ -8362,8 +8362,7 @@ function allMyPicksFilled(){
 }
 
 // ===== 6000: ACTION BUTTON VISIBILITY =====
-// Zasada: zanim zapiszesz typy -> widać „Zapisz typy”
-// Po zapisaniu typów -> „Zapisz typy” znika, a adminowi pojawia się „Wpisz wyniki”.
+// Admin widzi stale trzy przyciski; dotychczasowe warunki aktywacji pozostają bez zmian.
 function syncActionButtons(){
   const btnSave = el("btnSaveAll");
   const btnEnter = el("btnEnterResults");
@@ -8374,7 +8373,7 @@ function syncActionButtons(){
   const everyoneSubmitted = allPlayersSubmitted();
 
   if(btnSave){
-    btnSave.style.display = submitted ? "none" : "block";
+    btnSave.style.display = (adm || !submitted) ? "block" : "none";
     // jeśli nie zapisane, pilnujemy kompletności typów
     // 6008: po zamknięciu typowania blokujemy dopisywanie/zmianę typów
     btnSave.disabled = submitted ? true : (typingClosed || !allMyPicksFilled());
@@ -8384,7 +8383,7 @@ function syncActionButtons(){
     // 7028: "Wpisz wyniki" ma pojawić się adminowi po zapisaniu JEGO typów.
     // (inni gracze mogą jeszcze nie mieć zapisanych typów)
     const canEnter = (adm && matchesCache.length && (submitted || typingClosed));
-    btnEnter.style.display = canEnter ? "block" : "none";
+    btnEnter.style.display = adm ? "block" : "none";
     // BUILD 3110: admin może ponownie wejść i poprawić wcześniej zapisany wynik.
     btnEnter.disabled = !canEnter;
   }

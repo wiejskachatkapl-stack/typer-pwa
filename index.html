@@ -6,7 +6,7 @@
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <meta content="#08122a" name="theme-color"/>
     <title>Typer (BUILD 4002)</title>
-<link href="manifest.json?v=4009" rel="manifest"/>
+<link href="manifest.json?v=4010" rel="manifest"/>
 <link href="favicon-32x32.png?v=4002" rel="icon" sizes="32x32" type="image/png"/>
 <link href="favicon-16x16.png?v=4002" rel="icon" sizes="16x16" type="image/png"/>
 <link href="apple-touch-icon.png?v=4002" rel="apple-touch-icon" sizes="180x180"/>
@@ -15,7 +15,7 @@
 <meta content="TYPER" name="apple-mobile-web-app-title"/>
 <script id="typerCacheBoot">
 (() => {
-  const BUILD = "4009";
+  const BUILD = "4010";
   const URL_BUILD = new URL(location.href).searchParams.get("v");
   // Każda wersja uruchamia się z własnym adresem. Stary service worker nie może
   // zwrócić poprzedniego index.html pod tym samym URL-em.
@@ -3164,7 +3164,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
 <div class="panel matchActionsPanel" id="matchActionsPanel">
 <!-- 6004: przeniesiono "Zapisz typy" (btn_save_picks.png / #btnSaveAll) z lewego panelu do dolnego kontenera -->
 <button class="imgBtn sysBtn modernRoomBtn success" disabled="" id="btnSaveAll" type="button"><span class="btnIcon ico-save" aria-hidden="true"></span><span class="label-pl">Zapisz typy</span><span class="label-en">Save picks</span></button>
-<button class="imgBtn sysBtn modernRoomBtn warning" id="btnEnterResults" style="display:none" type="button"><span class="btnIcon ico-edit" aria-hidden="true"></span><span class="label-pl">Wpisz wyniki</span><span class="label-en">Enter results</span></button>
+<button class="imgBtn sysBtn modernRoomBtn warning" id="btnEnterResults" disabled="" style="display:none" type="button"><span class="btnIcon ico-edit" aria-hidden="true"></span><span class="label-pl">Wpisz wyniki</span><span class="label-en">Enter results</span></button>
 <button class="imgBtn sysBtn modernRoomBtn danger" disabled="" id="btnEndRound" style="display:none" type="button"><span class="btnIcon ico-finish" aria-hidden="true"></span><span class="label-pl">Zakończ kolejkę</span><span class="label-en">End round</span></button>
 </div>
 </div>
@@ -3468,7 +3468,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
       showErr("unhandledrejection", String(e?.reason?.message || e?.reason || e));
     });
   </script>
-<script src="./app.js?v=4009" type="module"></script>
+<script src="./app.js?v=4010" type="module"></script>
 <script>
   // BUILD 7024: usuń placeholdery reklam ("dummyAdOne"/"dummyAdTwo") jeśli gdziekolwiek się pojawią
   document.addEventListener('DOMContentLoaded', () => {
@@ -7095,7 +7095,7 @@ body.room-screen-active #room #roomLayout[data-tab] .roomRankTab button{min-heig
 </style>
 
 
-<style id="build4009-responsive">
+<style id="build4010-responsive">
 #room .tabStats{display:none}
 body.room-screen-active #room #roomLayout[data-tab=more] > .leftBar{justify-content:flex-start!important;align-content:start!important;gap:6px!important}
 body.room-screen-active #room #roomLayout[data-tab] .roomQuickMenu,body.room-screen-active #room #roomLayout[data-tab] .rightBottomStack,body.room-screen-active #room #roomLayout[data-tab] .rightBottomMessages{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:6px!important;min-height:0!important;height:auto!important;max-height:none!important;margin:0!important;padding:5px!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-start!important}
@@ -7147,12 +7147,16 @@ body.room-screen-active #buildCorner{display:none!important}
 }
 </style>
 
-<style id="build4009-compact-actions">
+<style id="build4010-compact-actions">
 body.room-screen-active #room #roomLayout[data-tab] #matchActionsPanel{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:3px!important;min-height:0!important;height:auto!important;min-width:0!important;}
 body.room-screen-active #room #roomLayout[data-tab] #matchActionsPanel > button{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:180px!important;min-height:30px!important;height:30px!important;padding:2px 3px!important;margin:0!important;font-size:clamp(9px,2.7vw,12px)!important;gap:3px!important;white-space:nowrap!important;}
 body.room-screen-active #room #roomLayout[data-tab] #matchActionsPanel > button[style*="display:none"],body.room-screen-active #room #roomLayout[data-tab] #matchActionsPanel > button[style*="display: none"],body.room-screen-active #room #roomLayout[data-tab] #matchActionsPanel > button[hidden]{display:none!important;}
 body.room-screen-active #room #roomLayout[data-tab] #matchActionsPanel .btnIcon{width:12px!important;height:12px!important;flex:0 0 12px!important;margin:0!important;}
 @media (max-width:420px) and (orientation:portrait){body.room-screen-active #room #roomLayout[data-tab] #matchActionsPanel .btnIcon{display:none!important;} }
+</style>
+<style id="build4010-disabled-actions">
+body.room-screen-active #room #roomLayout[data-tab] #matchActionsPanel > button:disabled{opacity:1!important;filter:none!important;background:#303c4e!important;color:#9aa7b8!important;border-color:#485568!important;box-shadow:none!important;text-shadow:none!important;cursor:default!important;}
+body.room-screen-active #room #roomLayout[data-tab] #matchActionsPanel > button:disabled .btnIcon{opacity:.55!important;}
 </style>
 </body>
 </html>
