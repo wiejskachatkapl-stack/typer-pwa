@@ -1,5 +1,5 @@
 // BUILD number shown under the logo (cache-bust + version label)
-const BUILD = 4008;
+const BUILD = 4009;
 const SEASON_ROUNDS = 18;
 const KEY_SEEN_EVENT_PREFIX = "typer_seen_event_v1";
 
@@ -2535,7 +2535,7 @@ function __buildCountryOptionsHtml(lang){
 }
 
 
-/* v4008: Avatar picker (auto-detect ui/avatars/avatar_1..avatar_60) */
+/* v4009: Avatar picker (auto-detect ui/avatars/avatar_1..avatar_60) */
 let __avatarPickerStylesAdded = false;
 
 function __injectAvatarPickerStyles(){
