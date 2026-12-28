@@ -15,7 +15,7 @@
 <meta content="TYPER" name="apple-mobile-web-app-title"/>
 <script id="typerCacheBoot">
 (() => {
-  const BUILD = "4005";
+  const BUILD = "4006";
   const URL_BUILD = new URL(location.href).searchParams.get("v");
   // Każda wersja uruchamia się z własnym adresem. Stary service worker nie może
   // zwrócić poprzedniego index.html pod tym samym URL-em.
@@ -2942,7 +2942,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
         <li>Osoba zakładająca pokój staje się prowadzącym ten pokój zwanym dalej „Adminem”.</li>
         <li>Admin ustala, jakie pojedynki mają znaleźć się w kolejce, wpisuje wyniki i zamyka kolejki po skończonych pojedynkach.</li>
         <li>Jedna kolejka to 10 meczy.</li>
-        <li>Jeden sezon to 20 kolejek.</li>
+        <li>Jeden sezon to 18 kolejek.</li>
         <li>Typujemy dokładne wyniki meczy do końca podstawowego czasu gry, bez dogrywek i rzutów karnych, chyba że tak zostanie ustalone przez Admina.</li>
         <li>Za dokładnie wytypowany wynik gracz dostaje 3 punkty, za wytypowanie rozstrzygnięcia gracz dostaje 1 punkt, a w pozostałych przypadkach 0 punktów.</li>
         <li>Punkty są sumowane w sezonie i gracz z największą ilością punktów zwycięża. Tworzony jest również ranking wszech czasów ze wszystkich sezonów.</li>
@@ -2956,7 +2956,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
         <li>The person who creates a room becomes the host of that room, hereinafter referred to as the “Admin”.</li>
         <li>The Admin decides which matches are included in a round, enters the results and closes the round after the matches have finished.</li>
         <li>One round consists of 10 matches.</li>
-        <li>One season consists of 20 rounds.</li>
+        <li>One season consists of 18 rounds.</li>
         <li>Players predict the exact scores at the end of regulation time, excluding extra time and penalty shoot-outs, unless the Admin decides otherwise.</li>
         <li>A player receives 3 points for predicting the exact score, 1 point for predicting the correct outcome and 0 points in all other cases.</li>
         <li>Points are added throughout the season and the player with the highest number of points wins. An all-time ranking covering all seasons is also maintained.</li>
@@ -3052,7 +3052,15 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
 </section>
 <!-- ROOM -->
 <section class="screen" id="room">
-<div id="roomLayout">
+<div id="roomLayout" data-tab="typing">
+<nav class="roomTabs" aria-label="Typer">
+  <div class="tabIdentity"><img id="tabProfileAvatar" alt="" hidden><span id="tabProfileFallback">🙂</span><strong id="tabProfileNick">—</strong></div>
+  <button type="button" data-room-tab="typing" aria-selected="true"><span class="label-pl">⚽ Typowanie</span><span class="label-en">⚽ Picks</span></button>
+  <button type="button" data-room-tab="players" aria-selected="false"><span class="label-pl">♟ Gracze</span><span class="label-en">♟ Players</span></button>
+  <button type="button" data-room-tab="rankings" aria-selected="false"><span class="label-pl">🏆 Rankingi</span><span class="label-en">🏆 Rankings</span></button>
+  <button type="button" id="roomTabEvent"><span class="label-pl">▣ Eventy</span><span class="label-en">▣ Events</span></button>
+  <button type="button" data-room-tab="more" aria-selected="false"><span class="label-pl">☰ Więcej</span><span class="label-en">☰ More</span></button>
+</nav>
 <!-- LEFT -->
 <div class="leftBar panel">
   <!-- 6016: profil gracza (avatar + nick + kraj + klub) na górze -->
@@ -3098,21 +3106,19 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
   <!-- BUILD 3013: Event + tabela ligi + ranking w jednym rzędzie -->
   <div class="panel leftProfileInfo roomQuickMenu" id="roomProfileInfoCard">
     <button aria-label="Event Specjalny" class="imgBtn sysBtn small modernRoomBtn event" id="btnSubstitute" title="Event Specjalny" type="button"><span class="btnIcon ico-event" aria-hidden="true"></span><span class="label-pl">EVENT SPECJALNY</span><span class="label-en">SPECIAL EVENT</span></button>
-    <button class="imgBtn sysBtn small modernRoomBtn info" id="btnLeagueFromRoom" type="button"><span class="btnIcon ico-table" aria-hidden="true"></span><span class="label-pl">Tabela ligi</span><span class="label-en">League table</span></button>
-    <button class="imgBtn sysBtn small modernRoomBtn rank" id="btnAllRankingFromRoom" type="button"><span class="btnIcon ico-rank" aria-hidden="true"></span><span class="label-pl">Ranking wszechczasów</span><span class="label-en">All-time ranking</span></button>
-    <div class="seasonTop3 seasonTop3Desktop" id="seasonTop3Desktop">
-      <div class="seasonTop3Head">
-        <div>
-          <div class="seasonTop3Title" id="seasonTop3DesktopTitle">SEZON • TOP 3</div>
-          <div class="seasonTop3Sub" id="seasonTop3DesktopSub">Ranking sezonu na żywo</div>
-        </div>
-        <div class="seasonTop3Pulse" aria-hidden="true"></div>
-      </div>
-      <div class="seasonTop3List" id="seasonTop3DesktopList"></div>
-    </div>
+
     <button class="imgBtn sysBtn small modernRoomBtn info" id="btnRulesFromRoom" type="button"><span class="btnIcon ico-rules" aria-hidden="true"></span><span class="label-pl">Regulamin</span><span class="label-en">Rules</span></button>
   </div>
+<div class="rightBottomStack">
+  <div class="panel rightBottomMessages">
+    <button class="imgBtn sysBtn modernRoomBtn info" id="btnMessagesFromRoom" style="position:relative" type="button"><span class="msgBadge" id="msgBadge">!</span><span class="btnIcon ico-msg" aria-hidden="true"></span><span class="label-pl">Wiadomości</span><span class="label-en">Messages</span></button>
+    <button class="imgBtn sysBtn modernRoomBtn danger" id="btnExitFromRoomRight" type="button"><span class="btnIcon ico-exit" aria-hidden="true"></span><span class="label-pl">Wyjście</span><span class="label-en">Exit</span></button>
+  </div>
+</div>
   <!-- back button removed (back is now on the right as "Wyjście") -->
+</div>
+<div class="panel roomRankTab">    <button class="imgBtn sysBtn small modernRoomBtn info" id="btnLeagueFromRoom" type="button"><span class="btnIcon ico-table" aria-hidden="true"></span><span class="label-pl">Tabela ligi</span><span class="label-en">League table</span></button>
+    <button class="imgBtn sysBtn small modernRoomBtn rank" id="btnAllRankingFromRoom" type="button"><span class="btnIcon ico-rank" aria-hidden="true"></span><span class="label-pl">Ranking wszechczasów</span><span class="label-en">All-time ranking</span></button>
 </div>
 <!-- MIDDLE -->
 <div class="mid">
@@ -3181,14 +3187,19 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
   </div>
   <div class="liveRoundTop3List" id="liveRoundTop3List"></div>
 </div>
+    <div class="seasonTop3 seasonTop3Desktop" id="seasonTop3Desktop">
+      <div class="seasonTop3Head">
+        <div>
+          <div class="seasonTop3Title" id="seasonTop3DesktopTitle">SEZON • TOP 3</div>
+          <div class="seasonTop3Sub" id="seasonTop3DesktopSub">Ranking sezonu na żywo</div>
+        </div>
+        <div class="seasonTop3Pulse" aria-hidden="true"></div>
+      </div>
+      <div class="seasonTop3List" id="seasonTop3DesktopList"></div>
+    </div>
 <div class="spacer"></div>
 <!-- BUILD 3013: Wiadomości i Wyjście w jednym kontenerze -->
-<div class="rightBottomStack">
-  <div class="panel rightBottomMessages">
-    <button class="imgBtn sysBtn modernRoomBtn info" id="btnMessagesFromRoom" style="position:relative" type="button"><span class="msgBadge" id="msgBadge">!</span><span class="btnIcon ico-msg" aria-hidden="true"></span><span class="label-pl">Wiadomości</span><span class="label-en">Messages</span></button>
-    <button class="imgBtn sysBtn modernRoomBtn danger" id="btnExitFromRoomRight" type="button"><span class="btnIcon ico-exit" aria-hidden="true"></span><span class="label-pl">Wyjście</span><span class="label-en">Exit</span></button>
-  </div>
-</div>
+
 </div>
 </div>
 <!-- ADD QUEUE MENU OVERLAY (BUILD 7024) -->
@@ -3456,7 +3467,7 @@ Gdy obrócisz ekran, wrócisz do typowania.</div>
       showErr("unhandledrejection", String(e?.reason?.message || e?.reason || e));
     });
   </script>
-<script src="./app.js?v=4005" type="module"></script>
+<script src="./app.js?v=4006" type="module"></script>
 <script>
   // BUILD 7024: usuń placeholdery reklam ("dummyAdOne"/"dummyAdTwo") jeśli gdziekolwiek się pojawią
   document.addEventListener('DOMContentLoaded', () => {
@@ -6991,8 +7002,8 @@ body.room-screen-active.room-focus-mode #room .matchesWrap{padding-left:38px !im
 </style>
 
 
-<style id="build4005-sidebar-toggle-refine">
-/* BUILD 4005 — subtelniejszy uchwyt; wysokość ustawiana dynamicznie
+<style id="build4006-sidebar-toggle-refine">
+/* BUILD 4006 — subtelniejszy uchwyt; wysokość ustawiana dynamicznie
    na poziomie kafelka „Miejsce” w profilu gracza. */
 #room .mid{position:relative !important;}
 #room .roomFocusToggle{
@@ -7041,6 +7052,45 @@ body.room-screen-active.room-focus-mode #room .matchesWrap{padding-left:30px !im
   body.room-screen-active.room-focus-mode #room .roomFocusToggle{left:2px !important;}
   body.room-screen-active.room-focus-mode #room .matchesWrap{padding-left:28px !important;}
 }
+</style>
+
+
+<style id="build4006-tabbed-room">
+body.room-screen-active #room.active{height:100% !important;min-height:0 !important;max-height:100% !important;overflow:hidden !important;padding:4px !important;}
+body.room-screen-active #room #roomLayout[data-tab]{display:grid !important;grid-template-columns:minmax(0,1fr) !important;grid-template-rows:auto minmax(0,1fr) !important;height:100% !important;min-height:0 !important;max-height:100% !important;gap:4px !important;padding:3px !important;background:#061426 !important;overflow:hidden !important;}
+#room .roomTabs{grid-row:1;grid-column:1;display:flex;align-items:center;gap:5px;min-width:0;padding:2px;border-bottom:1px solid #285787;}
+#room .roomTabs button{flex:1;min-width:0;padding:6px 3px;border:1px solid #285787;border-radius:8px;background:#0b2442;color:white;font-size:clamp(10px,1.5vw,17px);font-weight:800;white-space:nowrap;}
+#room .roomTabs button[aria-selected=true]{background:linear-gradient(#087ce0,#03458e);border-color:#65c7ff;}
+#room .roomTabs .label-en{display:none} html[data-lang=en] #room .roomTabs .label-en{display:inline} html[data-lang=en] #room .roomTabs .label-pl{display:none}
+#room .tabIdentity{display:flex;align-items:center;gap:5px;max-width:22%;min-width:0;color:white;font-size:clamp(11px,1.6vw,18px);}
+#room .tabIdentity strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} #room .tabIdentity img{width:30px;height:30px;object-fit:cover;border-radius:50%;} #room .tabIdentity [hidden]{display:none!important;}
+body.room-screen-active #room #roomLayout[data-tab] > :is(.leftBar,.mid,.rightBar,.roomRankTab){display:none !important;grid-column:1 !important;grid-row:2 !important;height:100% !important;min-height:0 !important;max-height:100% !important;width:100% !important;max-width:none !important;overflow:auto !important;}
+body.room-screen-active #room #roomLayout[data-tab=typing] > .mid{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;grid-template-rows:auto minmax(0,1fr) auto !important;gap:4px !important;padding:0 !important;overflow:hidden !important;}
+body.room-screen-active #room #roomLayout[data-tab=players] > .rightBar{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;grid-template-rows:auto minmax(0,1fr) !important;gap:8px !important;padding:8px !important;}
+body.room-screen-active #room #roomLayout[data-tab=more] > .leftBar,body.room-screen-active #room #roomLayout[data-tab=rankings] > .roomRankTab{display:flex !important;flex-direction:column !important;gap:10px !important;padding:10px !important;}
+body.room-screen-active #room #roomLayout[data-tab] .roomFocusToggle,body.room-screen-active #room #roomLayout[data-tab] .seasonTop3Mobile,body.room-screen-active #room #roomLayout[data-tab] .liveRoundTop3Mobile{display:none !important;}
+body.room-screen-active #room #roomLayout[data-tab] .midHead{grid-column:1/-1 !important;grid-row:1 !important;display:block !important;min-height:0 !important;height:auto !important;padding:3px 6px !important;}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList{grid-column:1/-1 !important;grid-row:2 !important;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-auto-flow:column !important;grid-template-rows:repeat(5,minmax(39px,1fr)) !important;align-content:stretch !important;gap:4px !important;height:100% !important;min-height:0 !important;max-height:100% !important;padding:2px !important;overflow:auto !important;touch-action:pan-y !important;background:#061426 !important;}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList > .sub{grid-column:1/-1;grid-row:1/-1;}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList .matchRow{display:grid !important;grid-template-columns:minmax(0,1fr) auto auto !important;gap:3px !important;min-height:39px !important;height:auto !important;padding:3px !important;border:1px solid #326498 !important;border-radius:8px !important;background:linear-gradient(120deg,#102b4b,#07192e) !important;position:relative;}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList .matchPickCol{display:grid !important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important;gap:3px !important;min-width:0 !important;align-items:center !important;}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList .team{min-width:0 !important;gap:3px !important;}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList .teamName{font-size:clamp(10px,1.35vw,18px) !important;line-height:1.05 !important;white-space:normal !important;overflow-wrap:anywhere !important;min-width:0 !important;}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList .team img{width:clamp(16px,2.4vw,32px) !important;height:clamp(16px,2.4vw,32px) !important;object-fit:contain !important;flex-shrink:0 !important;}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList .scoreBox{display:flex !important;gap:2px !important;min-width:0 !important;width:auto !important;}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList .scoreInput{width:clamp(24px,3vw,48px) !important;min-width:0 !important;height:clamp(25px,4vh,40px) !important;font-size:clamp(13px,1.7vw,21px) !important;background:#f4f8ff !important;color:#07192e !important;padding:0 !important;}
+body.room-screen-active #room #roomLayout[data-tab] #matchesList :is(.matchResultCol,.matchDateCol){width:auto !important;min-width:0 !important;font-size:10px !important;padding:0 !important;}
+body.room-screen-active #room #roomLayout[data-tab] .typingCountdownBar{grid-column:1 !important;grid-row:3 !important;min-height:0 !important;height:auto !important;padding:4px !important;}
+body.room-screen-active #room #roomLayout[data-tab] .matchActionsPanel{grid-column:2 !important;grid-row:3 !important;min-height:0 !important;height:auto !important;padding:3px !important;}
+body.room-screen-active #room #roomLayout[data-tab] .matchActionsPanel button{min-height:30px !important;}
+body.room-screen-active #room #roomLayout[data-tab] .playersHeader{grid-column:1/-1 !important;grid-row:1 !important;}
+body.room-screen-active #room #roomLayout[data-tab] .playersList{grid-column:1 !important;grid-row:2 !important;min-height:0 !important;max-height:100% !important;overflow:auto !important;}
+body.room-screen-active #room #roomLayout[data-tab] .rightBar > .liveRoundTop3{display:flex !important;grid-column:2 !important;grid-row:2 !important;min-height:0 !important;max-height:100% !important;overflow:auto !important;}
+body.room-screen-active #room #roomLayout[data-tab] .rightBar > .seasonTop3Desktop{display:flex !important;grid-column:3 !important;grid-row:2 !important;min-height:0 !important;max-height:100% !important;overflow:auto !important;}
+body.room-screen-active #room #roomLayout[data-tab] .rightBar > .spacer{display:none !important;}
+body.room-screen-active #room #roomLayout[data-tab] .leftBar > *{flex-shrink:0 !important;height:auto !important;max-height:none !important;}
+body.room-screen-active #room #roomLayout[data-tab] .roomRankTab button{min-height:48px !important;}
+@media (max-width:600px) and (orientation:portrait){body:not(.forceLandscapeUI).room-screen-active #room #roomLayout[data-tab] #matchesList{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:none !important;grid-auto-flow:row !important;grid-auto-rows:minmax(44px,auto) !important;}}
 </style>
 
 </body>

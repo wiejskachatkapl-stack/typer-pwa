@@ -1,6 +1,6 @@
 // BUILD number shown under the logo (cache-bust + version label)
-const BUILD = 4005;
-const SEASON_ROUNDS = 20;
+const BUILD = 4006;
+const SEASON_ROUNDS = 18;
 const KEY_SEEN_EVENT_PREFIX = "typer_seen_event_v1";
 
 const BG_HOME = { desktop: "img_menu_pc.png", mobile: "img_menu.png" };
@@ -234,59 +234,6 @@ function hideCenterLoading(){
   if(ov) ov.style.display = "none";
 }
 
-
-// BUILD 3109: plansza nagród po wejściu do pokoju (plik grafiki pozostaje z v3109).
-const ROOM_ENTRY_PRIZES_IMAGE_URL = `./nagrody_typera_logowanie.png?v=${BUILD}`;
-
-function showRoomEntryPrizesBoard(durationMs = 6000){
-  return new Promise(resolve=>{
-    let closed = false;
-    const overlay = document.createElement('div');
-    overlay.id = 'roomEntryPrizesOverlay';
-    overlay.style.cssText = [
-      'position:fixed','inset:0','display:flex','align-items:center','justify-content:center',
-      'padding:14px','background:rgba(1,8,22,.78)','backdrop-filter:blur(8px)','-webkit-backdrop-filter:blur(8px)',
-      'z-index:100002','opacity:0','transition:opacity .22s ease'
-    ].join(';');
-
-    const card = document.createElement('div');
-    card.style.cssText = [
-      'width:min(96vw,1180px)','max-height:min(94vh,980px)','border-radius:28px','overflow:hidden',
-      'box-shadow:0 24px 80px rgba(0,0,0,.46)','border:1px solid rgba(255,215,120,.28)',
-      'background:rgba(6,16,35,.95)','display:flex','align-items:center','justify-content:center'
-    ].join(';');
-
-    const img = document.createElement('img');
-    img.src = ROOM_ENTRY_PRIZES_IMAGE_URL;
-    img.alt = getLang()==='en' ? 'Typer prizes' : 'Nagrody Typera';
-    img.style.cssText = [
-      'display:block','width:100%','height:auto','max-width:100%','max-height:min(94vh,980px)',
-      'object-fit:contain'
-    ].join(';');
-
-    const mobile = window.matchMedia && window.matchMedia('(max-width: 720px)').matches;
-    if(mobile){
-      overlay.style.padding = '10px';
-      card.style.width = 'min(98vw,760px)';
-      card.style.borderRadius = '20px';
-      img.style.maxHeight = '92vh';
-    }
-
-    const finish = ()=>{
-      if(closed) return;
-      closed = true;
-      try{ overlay.remove(); }catch(e){}
-      resolve();
-    };
-    const timer = setTimeout(finish, Math.max(1000, Number(durationMs)||6000));
-    overlay.addEventListener('click', ()=>{ clearTimeout(timer); finish(); }, {once:true});
-
-    card.appendChild(img);
-    overlay.appendChild(card);
-    document.body.appendChild(overlay);
-    requestAnimationFrame(()=>{ overlay.style.opacity = '1'; });
-  });
-}
 
 function showScreen(id){
   const ids = ["splash","home","continue","rooms","room","worldcup","results","league"];
@@ -3256,6 +3203,7 @@ function refreshNickLabels(){
     const lang = getLang ? getLang() : "pl";
     const nickShow = (p.nick || nick || "—").toString().trim() || "—";
     if(el("roomProfileNick")) el("roomProfileNick").textContent = nickShow;
+    if(el("tabProfileNick")) el("tabProfileNick").textContent = nickShow;
 
     const c = String(p.country || "").trim().toUpperCase();
     const countryName = c ? __getCountryDisplayName(lang, c) : "—";
@@ -3280,6 +3228,9 @@ function refreshNickLabels(){
         if(avatarFallback) avatarFallback.style.display = "block";
       }
     }
+    const tabAvatar = el("tabProfileAvatar");
+    if(tabAvatar){ tabAvatar.hidden = !avatarFile; if(avatarFile) tabAvatar.src = __avatarSrc(avatarFile); else tabAvatar.removeAttribute("src"); }
+    if(el("tabProfileFallback")) el("tabProfileFallback").hidden = !!avatarFile;
     updateRoomProfileLeagueMini();
   }catch(e){/* ignore */}
 }
@@ -4062,7 +4013,7 @@ async function buildSeasonPodiumCanvas(ev){
   ctx.shadowBlur=0;
   ctx.fillStyle="#e9f2ff";
   ctx.font="500 34px Arial, sans-serif";
-  ctx.fillText(lang==="en" ? `Season ${ev?.seasonNo||1} completed after 20 rounds` : `Sezon ${ev?.seasonNo||1} zakończony po 20 kolejkach`,800,150);
+  ctx.fillText(lang==="en" ? `Season ${ev?.seasonNo||1} completed after ${ev?.seasonRounds || 20} rounds` : `Sezon ${ev?.seasonNo||1} zakończony po ${ev?.seasonRounds || 20} kolejkach`,800,150);
 
   const positions={
     1:{x:800,avatarY:330,r:106,blockY:485,blockW:430,blockH:255,top:"#ffc93c",bottom:"#9f6100"},
@@ -4237,8 +4188,8 @@ function showSeasonPodiumAnnouncement(ev){
     const subtitle=document.createElement("div");
     subtitle.className="seasonPodiumSubtitle";
     subtitle.innerHTML=getLang()==="en"
-      ? `Season <b>${Number(ev?.seasonNo||1)}</b> completed after <strong>20</strong> rounds`
-      : `Sezon <b>${Number(ev?.seasonNo||1)}</b> zakończony po <strong>20</strong> kolejkach`;
+      ? `Season <b>${Number(ev?.seasonNo||1)}</b> completed after <strong>${ev?.seasonRounds || 20}</strong> rounds`
+      : `Sezon <b>${Number(ev?.seasonNo||1)}</b> zakończony po <strong>${ev?.seasonRounds || 20}</strong> kolejkach`;
     header.append(title,subtitle);
 
     const stage=document.createElement("div");
@@ -8092,7 +8043,6 @@ async function openRoomWithEntryLoader(code, opts={}){
     hideCenterLoading();
   }
   if(roomOpened){
-    try{ await showRoomEntryPrizesBoard(6000); }catch(e){}
     maybeShowRulesAfterRoomLogin();
   }
 }
@@ -8228,7 +8178,7 @@ async function openRoom(code, opts={}){
 
   // BUILD 4003: po zalogowaniu/wejściu do pokoju zawsze pokazujemy pełny, dawny układ.
   if(currentRoomCode !== code){
-    try{ setRoomFocusMode(false); }catch(e){}
+    try{ setRoomFocusMode(false); selectRoomTab("typing"); }catch(e){}
   }
 
   if(!force && currentRoomCode === code){
@@ -8688,9 +8638,11 @@ function renderMatches(){
     }
   };
 
+  let matchDisplayNumber = 0;
   for(const m of matchesCache){
     const row = document.createElement("div");
     row.className = "matchRow";
+    row.dataset.matchNumber = String(++matchDisplayNumber);
     if(m.cancelled){ row.classList.add("cancelledRow"); }
 
     // ===== KOLUMNA 1: MECZ DO TYPOWANIA =====
@@ -10858,3 +10810,13 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ try{ u
 window.closeModal = function(){
   try{ document.querySelectorAll('.modal.active').forEach(m=>m.classList.remove('active')); }catch(e){}
 };
+
+// BUILD 4006: presentation-only room navigation; existing controls keep their handlers.
+function selectRoomTab(tab){
+  const layout = document.getElementById('roomLayout');
+  if(!layout) return;
+  layout.dataset.tab = tab;
+  layout.querySelectorAll('[data-room-tab]').forEach(btn=>btn.setAttribute('aria-selected', String(btn.dataset.roomTab===tab)));
+}
+document.querySelectorAll('[data-room-tab]').forEach(btn=>btn.addEventListener('click',()=>selectRoomTab(btn.dataset.roomTab)));
+document.getElementById('roomTabEvent')?.addEventListener('click',()=>document.getElementById('btnSubstitute')?.click());
