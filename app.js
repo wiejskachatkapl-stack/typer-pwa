@@ -1,5 +1,5 @@
 // BUILD number shown under the logo (cache-bust + version label)
-const BUILD = 4016;
+const BUILD = 4017;
 const SEASON_ROUNDS = 18;
 const KEY_SEEN_EVENT_PREFIX = "typer_seen_event_v1";
 
@@ -8607,9 +8607,60 @@ function createLogoImg(teamName){
   return img;
 }
 
+let roomTeamFitObserver = null;
+let roomTeamFitFrame = 0;
+
+function fitRoomTeamNames(list){
+  if(!list || !list.clientWidth ||
+    !window.matchMedia('(max-width:980px) and (orientation:portrait)').matches){
+    list?.style.removeProperty('--room-team-font');
+    return;
+  }
+  const names = [...list.querySelectorAll('.matchPickCol .teamName')].filter(n=>n.clientWidth>0);
+  if(!names.length) return;
+  const ctx = document.createElement('canvas').getContext('2d');
+  if(!ctx) return;
+  // A single size for all twenty names. Only unusually long names wrap at the minimum.
+  const ceiling = Math.min(13,Math.max(10,window.innerWidth*.032));
+  let chosen = ceiling;
+  for(const name of names){
+    const style = getComputedStyle(name);
+    ctx.font = `800 ${ceiling}px ${style.fontFamily}`;
+    const width = ctx.measureText(name.textContent.trim()).width;
+    if(width>0) chosen = Math.min(chosen,ceiling*Math.max(1,name.clientWidth-2)/width);
+  }
+  const size = Math.max(10,Math.floor(chosen*10)/10);
+  const next = size+'px';
+  if(list.style.getPropertyValue('--room-team-font')!==next){
+    list.style.setProperty('--room-team-font',next);
+  }
+}
+
+function scheduleRoomTeamFit(list){
+  if(roomTeamFitFrame) cancelAnimationFrame(roomTeamFitFrame);
+  roomTeamFitFrame=requestAnimationFrame(()=>{
+    roomTeamFitFrame=0;
+    fitRoomTeamNames(list);
+  });
+}
+
+function observeRoomTeamNames(list){
+  if(roomTeamFitObserver) roomTeamFitObserver.disconnect();
+  if('ResizeObserver' in window){
+    roomTeamFitObserver=new ResizeObserver(()=>scheduleRoomTeamFit(list));
+    roomTeamFitObserver.observe(list);
+    list.querySelectorAll('.matchPickCol .teamName').forEach(n=>roomTeamFitObserver.observe(n));
+  }
+  scheduleRoomTeamFit(list);
+}
+window.addEventListener('resize',()=>scheduleRoomTeamFit(el('matchesList')),{passive:true});
+
 function renderMatches(){
   const list = el("matchesList");
   if(!list) return;
+  if(roomTeamFitObserver) roomTeamFitObserver.disconnect();
+  if(roomTeamFitFrame){cancelAnimationFrame(roomTeamFitFrame);roomTeamFitFrame=0;}
+  list.style.removeProperty('--room-team-font');
   if(mainActiveMobileScoreInput && list.contains(mainActiveMobileScoreInput)) mainHideMobileScoreKeyboard();
   list.innerHTML = "";
 
@@ -8809,6 +8860,7 @@ function renderMatches(){
   // BUILD 3087: licznik jest w stałym dolnym pasku poza przewijaną listą meczów.
   updateTypingDeadlineUI();
   mainAttachMobileScoreKeyboard(list);
+  observeRoomTeamNames(list);
   updateSaveButtonState();
 }
 
